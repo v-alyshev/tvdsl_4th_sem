@@ -1,0 +1,5 @@
+#!/bin/sh
+# funnyc — компилятор Funny -> JVM (финальный проект). То же, что python3 -m jvm.
+#   ./funnyc build prog.funny -o out          ./funnyc run prog.funny f 1 2 "[1, 2]"
+DIR=$(cd "$(dirname "$0")" && pwd)
+PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m jvm "$@"

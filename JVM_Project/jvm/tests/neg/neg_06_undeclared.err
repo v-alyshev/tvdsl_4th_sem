@@ -1,0 +1,2 @@
+error[E102]: redeclaration of 't' at 4:9 (previous declaration at 3:9: local variable of type int)
+error[E101]: use of undeclared 'y' at 5:9

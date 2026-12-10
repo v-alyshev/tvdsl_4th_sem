@@ -1,0 +1,33 @@
+function increment(a@0:array<int>) -> int:
+increment_entry:
+  %t1 = const 0 : int
+  %t2 = const 0 : int
+  %t3 = array_get a@0[%t2]
+  %t4 = const 1 : int
+  %t5 = %t3 + %t4
+  array_set a@0[%t1], %t5
+  %t6 = const 0 : int
+  %t7 = array_get a@0[%t6]
+  r@1 = move %t7
+  return r@1
+
+function use() -> int:
+use_entry:
+  %t1 = const 1 : int
+  %t2 = const 2 : int
+  %t3 = const 3 : int
+  %t4 = array_new [%t1, %t2, %t3] : array<int>
+  a@1 = move %t4
+  b@2 = move a@1
+  %t5 = call increment(a@1) [func(array<int>) -> int]
+  x@3 = move %t5
+  %t6 = const 0 : int
+  %t7 = array_get b@2[%t6]
+  %t8 = x@3 + %t7
+  %t9 = call builtin:length(a@1) [func(array<int>) -> int]
+  %t10 = %t8 + %t9
+  %t11 = call builtin:str(x@3) [func(int) -> string]
+  %t12 = call builtin:length(%t11) [func(string) -> int]
+  %t13 = %t10 + %t12
+  r@0 = move %t13
+  return r@0

@@ -1,0 +1,6 @@
+// параметры только для чтения: ни x = ..., ни a[i] = ...
+function f(x: int, a: int[]) returns r: int {
+    x = x + 1;
+    a[0] = 5;
+    r = x;
+}

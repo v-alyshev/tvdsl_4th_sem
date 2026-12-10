@@ -1,0 +1,13 @@
+// Масштабный пример: два вложенных цикла (больше блоков CFG и переменных).
+function grid(n: int, m: int) returns s: int requires n >= 0 {
+  s = 0;
+  var i: int = 0;
+  while (i < n) {
+    var j: int = 0;
+    while (j < m) {
+      s = s + i + j;
+      j = j + 1;
+    }
+    i = i + 1;
+  }
+}

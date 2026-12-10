@@ -1,0 +1,198 @@
+{
+  "node": "Program",
+  "functions": [
+    {
+      "node": "Function",
+      "name": "nest",
+      "params": [
+        "x"
+      ],
+      "returns": "r",
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "Block",
+            "stmts": [
+              {
+                "node": "Assign",
+                "target": {
+                  "node": "Ident",
+                  "name": "r",
+                  "pos": "3:5"
+                },
+                "value": {
+                  "node": "Int",
+                  "value": 0,
+                  "pos": "3:9"
+                },
+                "pos": "3:5"
+              },
+              {
+                "node": "Block",
+                "stmts": [
+                  {
+                    "node": "Assign",
+                    "target": {
+                      "node": "Ident",
+                      "name": "r",
+                      "pos": "4:7"
+                    },
+                    "value": {
+                      "node": "BinaryOp",
+                      "op": "+",
+                      "left": {
+                        "node": "Ident",
+                        "name": "r",
+                        "pos": "4:11"
+                      },
+                      "right": {
+                        "node": "Int",
+                        "value": 1,
+                        "pos": "4:15"
+                      },
+                      "pos": "4:11"
+                    },
+                    "pos": "4:7"
+                  }
+                ],
+                "pos": "4:5"
+              }
+            ],
+            "pos": "2:3"
+          },
+          {
+            "node": "If",
+            "cond": {
+              "node": "BinaryOp",
+              "op": ">",
+              "left": {
+                "node": "Ident",
+                "name": "x",
+                "pos": "6:7"
+              },
+              "right": {
+                "node": "Int",
+                "value": 0,
+                "pos": "6:11"
+              },
+              "pos": "6:7"
+            },
+            "then": {
+              "node": "Block",
+              "stmts": [
+                {
+                  "node": "If",
+                  "cond": {
+                    "node": "BinaryOp",
+                    "op": ">",
+                    "left": {
+                      "node": "Ident",
+                      "name": "x",
+                      "pos": "7:9"
+                    },
+                    "right": {
+                      "node": "Int",
+                      "value": 10,
+                      "pos": "7:13"
+                    },
+                    "pos": "7:9"
+                  },
+                  "then": {
+                    "node": "Block",
+                    "stmts": [
+                      {
+                        "node": "Assign",
+                        "target": {
+                          "node": "Ident",
+                          "name": "r",
+                          "pos": "7:19"
+                        },
+                        "value": {
+                          "node": "Int",
+                          "value": 2,
+                          "pos": "7:23"
+                        },
+                        "pos": "7:19"
+                      }
+                    ],
+                    "pos": "7:17"
+                  },
+                  "else": {
+                    "node": "Block",
+                    "stmts": [
+                      {
+                        "node": "While",
+                        "cond": {
+                          "node": "BinaryOp",
+                          "op": ">",
+                          "left": {
+                            "node": "Ident",
+                            "name": "x",
+                            "pos": "7:42"
+                          },
+                          "right": {
+                            "node": "Int",
+                            "value": 0,
+                            "pos": "7:46"
+                          },
+                          "pos": "7:42"
+                        },
+                        "body": {
+                          "node": "Block",
+                          "stmts": [
+                            {
+                              "node": "Assign",
+                              "target": {
+                                "node": "Ident",
+                                "name": "x",
+                                "pos": "7:51"
+                              },
+                              "value": {
+                                "node": "BinaryOp",
+                                "op": "-",
+                                "left": {
+                                  "node": "Ident",
+                                  "name": "x",
+                                  "pos": "7:55"
+                                },
+                                "right": {
+                                  "node": "Int",
+                                  "value": 1,
+                                  "pos": "7:59"
+                                },
+                                "pos": "7:55"
+                              },
+                              "pos": "7:51"
+                            }
+                          ],
+                          "pos": "7:49"
+                        },
+                        "invariant": null,
+                        "pos": "7:35"
+                      }
+                    ],
+                    "pos": "7:33"
+                  },
+                  "pos": "7:5"
+                }
+              ],
+              "pos": "6:14"
+            },
+            "else": null,
+            "pos": "6:3"
+          }
+        ],
+        "pos": "1:28"
+      },
+      "param_types": [
+        null
+      ],
+      "returns_type": null,
+      "pos": "1:1"
+    }
+  ],
+  "pos": "1:1"
+}

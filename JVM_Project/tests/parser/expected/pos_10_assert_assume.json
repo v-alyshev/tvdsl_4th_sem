@@ -1,0 +1,89 @@
+{
+  "node": "Program",
+  "functions": [
+    {
+      "node": "Function",
+      "name": "check",
+      "params": [
+        "x"
+      ],
+      "returns": "r",
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "Assume",
+            "expr": {
+              "node": "BinaryOp",
+              "op": "!=",
+              "left": {
+                "node": "Ident",
+                "name": "x",
+                "pos": "2:10"
+              },
+              "right": {
+                "node": "Int",
+                "value": 0,
+                "pos": "2:15"
+              },
+              "pos": "2:10"
+            },
+            "pos": "2:3"
+          },
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "r",
+              "pos": "3:3"
+            },
+            "value": {
+              "node": "BinaryOp",
+              "op": "*",
+              "left": {
+                "node": "Ident",
+                "name": "x",
+                "pos": "3:7"
+              },
+              "right": {
+                "node": "Ident",
+                "name": "x",
+                "pos": "3:11"
+              },
+              "pos": "3:7"
+            },
+            "pos": "3:3"
+          },
+          {
+            "node": "Assert",
+            "expr": {
+              "node": "BinaryOp",
+              "op": ">",
+              "left": {
+                "node": "Ident",
+                "name": "r",
+                "pos": "4:10"
+              },
+              "right": {
+                "node": "Int",
+                "value": 0,
+                "pos": "4:14"
+              },
+              "pos": "4:10"
+            },
+            "pos": "4:3"
+          }
+        ],
+        "pos": "1:29"
+      },
+      "param_types": [
+        null
+      ],
+      "returns_type": null,
+      "pos": "1:1"
+    }
+  ],
+  "pos": "1:1"
+}

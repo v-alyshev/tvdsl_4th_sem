@@ -1,0 +1,43 @@
+pan: ltl formula correct
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (correct)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 60 byte, depth reached 23, errors: 0
+       26 states, stored
+       79 states, matched
+      105 transitions (= stored+matched)
+      208 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.002	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.277	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  181.601	total actual memory usage
+
+
+unreached in proctype B0
+	model.pml:37, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B1
+	model.pml:48, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B2
+	model.pml:59, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B3
+	model.pml:70, state 14, "-end-"
+	(1 of 14 states)
+unreached in claim correct
+	_spin_nvr.tmp:26, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0 seconds

@@ -1,0 +1,4 @@
+digraph "cfg_arithmetic" {
+  node [shape=box, fontname="monospace"];
+  "arithmetic_entry" [label="arithmetic_entry:\l%t1 = const 7 : int\l%t2 = const 3 : int\l%t3 = %t1 + %t2\l%t4 = const 2 : int\l%t5 = %t3 * %t4\lunused@2 = move %t5\l%t6 = const 0 : int\l%t7 = x@0 + %t6\ly@3 = move %t7\l%t8 = const 2 : int\l%t9 = const 3 : int\l%t10 = %t8 + %t9\l%t11 = const 4 : int\l%t12 = const 1 : int\l%t13 = %t11 - %t12\l%t14 = %t10 * %t13\lz@4 = move %t14\l%t15 = const 1 : int\l%t16 = y@3 * %t15\l%t17 = %t16 + z@4\l%t18 = const 0 : int\l%t19 = %t17 + %t18\lr@1 = move %t19\lreturn r@1\l"];
+}

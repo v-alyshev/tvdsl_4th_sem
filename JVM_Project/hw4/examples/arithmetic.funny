@@ -1,0 +1,7 @@
+// Constant folding, x + 0, x * 1, x * 0, dead assignments.
+function arithmetic(x: int) returns r: int {
+  var unused = (7 + 3) * 2;
+  var y: int = x + 0;
+  var z: int = (2 + 3) * (4 - 1);
+  r = y * 1 + z + 0;
+}

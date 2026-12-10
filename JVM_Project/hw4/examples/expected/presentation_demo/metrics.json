@@ -1,0 +1,30 @@
+{
+  "options": {
+    "const_prop": true,
+    "algebra": true,
+    "dce": true,
+    "cse": false
+  },
+  "functions": {
+    "before": {
+      "f": {
+        "instructions": 18,
+        "temporaries": 10,
+        "basic_blocks": 4,
+        "cfg_edges": 4,
+        "interference_edges": 1,
+        "colors": 2
+      }
+    },
+    "after": {
+      "f": {
+        "instructions": 9,
+        "temporaries": 3,
+        "basic_blocks": 4,
+        "cfg_edges": 4,
+        "interference_edges": 0,
+        "colors": 1
+      }
+    }
+  }
+}

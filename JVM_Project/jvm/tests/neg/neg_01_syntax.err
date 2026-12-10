@@ -1,0 +1,4 @@
+error: expected ',' or ')' but got 'returns' at 2:10
+warning[W303]: return variable 'q' is never assigned at 5:13
+warning[W303]: return variable 'r' is never assigned at 5:21
+error: expected identifier but got '=' at 5:33

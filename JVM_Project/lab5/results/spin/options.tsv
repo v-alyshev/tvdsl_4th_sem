@@ -1,0 +1,9 @@
+instance	mode	errors	stored	transitions	memory_MB	time_s	hash_factor
+sum_to	por	0	625	1755	181.601	0	
+sum_to	noreduce	0	625	1755	181.601	0	
+sum_to	bitstate	0	625	1755	77.231	0	214748
+sum_to	collapse	0	625	1755	181.601	0	
+grid	por	0	591343	2883172	231.211	1	
+grid	noreduce	0	591343	2883172	231.211	0.86	
+grid	bitstate	0	591343	2883172	77.231	1.22	226.971
+grid	collapse	0	591343	2883172	238.340	1.49	

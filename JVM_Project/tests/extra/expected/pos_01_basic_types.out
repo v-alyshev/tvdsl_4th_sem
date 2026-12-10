@@ -1,0 +1,31 @@
+(no diagnostics)
+0 error(s), 0 warning(s)
+
+=== annotated AST ===
+(program
+  (function max (params a:int b:int) (returns m:int)  ; func(int, int) -> int
+    (ensures (and (>= m:int a:int):bool (>= m:int b:int):bool):bool)
+    (block
+      (if (> a:int b:int):bool
+        (block
+          (= m:int a:int))
+        (block
+          (= m:int b:int)))))
+  (function sign (params x:int) (returns s:int)  ; func(int) -> int
+    (ensures (or (or (== s:int (- 1:int):int):bool (== s:int 0:int):bool):bool (== s:int 1:int):bool):bool)
+    (block
+      (var neg:bool (< x:int 0:int):bool)
+      (if neg:bool
+        (block
+          (= s:int (- 1:int):int))
+        (block
+          (if (== x:int 0:int):bool
+            (block
+              (= s:int 0:int))
+            (block
+              (= s:int 1:int)))))))
+  (function avg3 (params a:int b:int c:int) (returns r:int)  ; func(int, int, int) -> int
+    (requires (and (and (>= a:int 0:int):bool (>= b:int 0:int):bool):bool (>= c:int 0:int):bool):bool)
+    (block
+      (= r:int (- (/ (+ (+ a:int b:int):int c:int):int 3:int):int (* 2:int 0:int):int):int)
+      (assert (and (not (< r:int 0:int):bool):bool (!= true:bool false:bool):bool):bool))))

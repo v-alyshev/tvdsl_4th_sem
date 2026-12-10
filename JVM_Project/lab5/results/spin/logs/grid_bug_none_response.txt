@@ -1,0 +1,31 @@
+pan: ltl formula response
+pan:1: acceptance cycle (at depth 103)
+pan: wrote model.pml.trail
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (response)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 100 byte, depth reached 104, errors: 1
+      118 states, stored (205 visited)
+      261 states, matched
+      466 transitions (= visited+matched)
+      590 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.014	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.263	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  181.601	total actual memory usage
+
+
+
+pan: elapsed time 0 seconds

@@ -1,0 +1,42 @@
+== sum_to / wl: состояний=625 done=1 done&!exact=0
+  LTL (без справедливости): sound=true monotone=true correct=true stable=true term=true response=true
+  CTL (без справедливости): can_finish=true done_closed=true wrong_stop=false may_run_forever=false must_finish=true
+  множества (без справедливости): |SAT(EF(done&!exact))|=0, начальное в нём: нет; |SAT(EG !done)|=0, начальное в нём: нет
+  инвариант 'чистый блок согласован' на всех состояниях: True
+== sum_to / bug: состояний=429 done=2 done&!exact=1
+  LTL (без справедливости): sound=true monotone=true correct=false stable=true term=true response=false
+  CTL (без справедливости): can_finish=true done_closed=true wrong_stop=true may_run_forever=false must_finish=true
+  множества (без справедливости): |SAT(EF(done&!exact))|=76, начальное в нём: да; |SAT(EG !done)|=0, начальное в нём: нет
+  кратчайший путь до неверной остановки: 10 атомарных шагов, блоки B0 B2 B3 B3 B1 B1 B0 B2 B1 B1
+    B1: IN={i@2,n@0,s@1} (надо {i@2,n@0,s@1}), OUT={i@2,s@1} (надо {i@2,n@0,s@1})
+    B2: IN={i@2,s@1} (надо {i@2,n@0,s@1}), OUT={i@2,n@0,s@1} (надо {i@2,n@0,s@1})
+== sum_to / chaos: состояний=26 done=1 done&!exact=0
+  LTL (без справедливости): sound=true monotone=true correct=true stable=true term=false response=false
+  CTL (без справедливости): can_finish=true done_closed=true wrong_stop=false may_run_forever=true must_finish=false
+  множества (без справедливости): |SAT(EF(done&!exact))|=0, начальное в нём: нет; |SAT(EG !done)|=25, начальное в нём: да
+  LTL (справедливо): sound=true monotone=true correct=true stable=true term=true response=true
+  CTL (справедливо): can_finish=true done_closed=true wrong_stop=false may_run_forever=false must_finish=true
+  множества (справедливо): |SAT(EF(done&!exact))|=0, начальное в нём: нет; |SAT(EG !done)|=0, начальное в нём: нет
+== grid / wl: состояний=591343 done=1 done&!exact=0
+  LTL (без справедливости): sound=true monotone=true correct=true stable=true term=true response=true
+  CTL (без справедливости): can_finish=true done_closed=true wrong_stop=false may_run_forever=false must_finish=true
+  множества (без справедливости): |SAT(EF(done&!exact))|=0, начальное в нём: нет; |SAT(EG !done)|=0, начальное в нём: нет
+  инвариант 'чистый блок согласован' на всех состояниях: True
+== grid / bug: состояний=617561 done=275 done&!exact=274
+  LTL (без справедливости): sound=true monotone=true correct=false stable=true term=true response=false
+  CTL (без справедливости): can_finish=true done_closed=true wrong_stop=true may_run_forever=false must_finish=true
+  множества (без справедливости): |SAT(EF(done&!exact))|=573768, начальное в нём: да; |SAT(EG !done)|=0, начальное в нём: нет
+  кратчайший путь до неверной остановки: 16 атомарных шагов, блоки B0 B2 B4 B6 B6 B1 B1 B0 B5 B5 B3 B3 B2 B4 B3 B3
+    B0: IN={n@0} (надо {m@1,n@0}), OUT={i@3,n@0,s@2} (надо {i@3,m@1,n@0,s@2})
+    B1: IN={i@3,n@0,s@2} (надо {i@3,m@1,n@0,s@2}), OUT={s@2} (надо {i@3,m@1,n@0,s@2})
+    B2: IN={} (надо {i@3,m@1,n@0,s@2}), OUT={i@3,j@4,m@1,n@0,s@2} (надо {i@3,j@4,m@1,n@0,s@2})
+    B3: IN={i@3,j@4,m@1,n@0,s@2} (надо {i@3,j@4,m@1,n@0,s@2}), OUT={i@3,j@4,n@0,s@2} (надо {i@3,j@4,m@1,n@0,s@2})
+    B4: IN={i@3,j@4,s@2} (надо {i@3,j@4,m@1,n@0,s@2}), OUT={i@3,j@4,m@1,n@0,s@2} (надо {i@3,j@4,m@1,n@0,s@2})
+    B5: IN={i@3,n@0,s@2} (надо {i@3,m@1,n@0,s@2}), OUT={i@3,n@0,s@2} (надо {i@3,m@1,n@0,s@2})
+== grid / chaos: состояний=1437 done=1 done&!exact=0
+  LTL (без справедливости): sound=true monotone=true correct=true stable=true term=false response=false
+  CTL (без справедливости): can_finish=true done_closed=true wrong_stop=false may_run_forever=true must_finish=false
+  множества (без справедливости): |SAT(EF(done&!exact))|=0, начальное в нём: нет; |SAT(EG !done)|=1436, начальное в нём: да
+  LTL (справедливо): sound=true monotone=true correct=true stable=true term=true response=true
+  CTL (справедливо): can_finish=true done_closed=true wrong_stop=false may_run_forever=false must_finish=true
+  множества (справедливо): |SAT(EF(done&!exact))|=0, начальное в нём: нет; |SAT(EG !done)|=0, начальное в нём: нет

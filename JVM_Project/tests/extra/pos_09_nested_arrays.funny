@@ -1,0 +1,18 @@
+// вложенные массивы int[][]: a[i][j], обновление строки
+function trace(m: int[][]) returns t: int
+  requires length(m) > 0
+{
+  t = 0;
+  var i = 0;
+  while (i < length(m)) invariant i >= 0 {
+    t = t + m[i][i];
+    i = i + 1;
+  }
+}
+
+function set_cell(m: int[][], i: int, j: int, v: int) returns res: int[][] {
+  var row: int[] = m[i];
+  row[j] = v;
+  res = m;
+  res[i] = row;
+}

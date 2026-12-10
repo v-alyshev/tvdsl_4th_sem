@@ -1,0 +1,2 @@
+error[E301]: type string is not supported by the JVM backend at 2:28 (supported: int, bool, int[])
+error[E301]: type array<array<int>> is not supported by the JVM backend at 5:22 (supported: int, bool, int[])

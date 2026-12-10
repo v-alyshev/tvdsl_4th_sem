@@ -1,0 +1,52 @@
+pan: ltl formula monotone
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (monotone)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness enabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 84 byte, depth reached 55, errors: 0
+     1437 states, stored
+     8623 states, matched
+    10060 transitions (= stored+matched)
+    20118 atomic steps
+hash conflicts:       159 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.153	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.369	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  181.699	total actual memory usage
+
+
+unreached in proctype B0
+	model.pml:43, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B1
+	model.pml:54, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B2
+	model.pml:65, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B3
+	model.pml:76, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B4
+	model.pml:87, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B5
+	model.pml:98, state 14, "-end-"
+	(1 of 14 states)
+unreached in proctype B6
+	model.pml:109, state 14, "-end-"
+	(1 of 14 states)
+unreached in claim monotone
+	_spin_nvr.tmp:17, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.01 seconds

@@ -1,0 +1,5 @@
+// синтаксис: нет ')' и лишний токен в кортеже
+f(x: int returns r: int {
+    r = x;
+}
+g() returns q: int, r: int { q, = 1; }

@@ -1,0 +1,19 @@
+// Бонус: bool как полноценный тип (параметры, результаты, локальные) — boolean (Z) на JVM.
+function xor(a: bool, b: bool) returns r: bool {
+    r = (a or b) and not (a and b);
+}
+
+function count_true(a: bool, b: bool, c: bool) returns n: int {
+    if (a) { n = n + 1; }
+    if (b) { n = n + 1; }
+    if (c) { n = n + 1; }
+}
+
+function all_positive(a: int[]) returns ok: bool {
+    ok = true;
+    var i: int = 0;
+    while (i < length(a) and ok) {
+        ok = a[i] > 0;
+        i = i + 1;
+    }
+}

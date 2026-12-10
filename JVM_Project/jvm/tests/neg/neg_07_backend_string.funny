@@ -1,0 +1,7 @@
+// бэкенд JVM: string и массивы массивов семантика HW3 знает, а ABI задания — нет
+function f(n: int) returns s: string {
+    s = "n = " + str(n);
+}
+function g() returns m: int[][] {
+    m[0][0] = 1;
+}

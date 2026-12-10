@@ -1,0 +1,6 @@
+error[E106]: function 'h' used as a value at 5:7 (call it: h(...))
+error[E105]: 'n' is not a function at 6:7 ('n' is a parameter of type int declared at 4:12)
+error[E106]: cannot assign to function 'h' at 7:3
+error[E106]: function 'str' used as a value at 8:7 (call it: str(...))
+error[E106]: function 'h' used as a value at 9:11 (call it: h(...))
+5 error(s), 0 warning(s)

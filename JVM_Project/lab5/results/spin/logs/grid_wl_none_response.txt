@@ -1,0 +1,55 @@
+pan: ltl formula response
+Depth=     157 States=    1e+06 Transitions=  5.3e+06 Memory=   223.496	t=     1.18 R=   8e+05
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (response)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 100 byte, depth reached 157, errors: 0
+  1182673 states, stored (1.774e+06 visited)
+ 10348639 states, matched
+ 12122642 transitions (= visited+matched)
+ 20535288 atomic steps
+hash conflicts:    278590 (resolved)
+
+Stats on memory usage (in Megabytes):
+  144.369	equivalent memory usage for states (stored*(State-vector + overhead))
+   99.536	actual memory usage for states (compression: 68.95%)
+         	state-vector as stored = 60 byte + 28 byte overhead
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  280.820	total actual memory usage
+
+
+unreached in proctype B0
+	model.pml:54, state 25, "-end-"
+	(1 of 25 states)
+unreached in proctype B1
+	model.pml:74, state 26, "-end-"
+	(1 of 26 states)
+unreached in proctype B2
+	model.pml:94, state 25, "-end-"
+	(1 of 25 states)
+unreached in proctype B3
+	model.pml:114, state 26, "-end-"
+	(1 of 26 states)
+unreached in proctype B4
+	model.pml:134, state 25, "-end-"
+	(1 of 25 states)
+unreached in proctype B5
+	model.pml:154, state 25, "-end-"
+	(1 of 25 states)
+unreached in proctype B6
+	model.pml:174, state 25, "-end-"
+	(1 of 25 states)
+unreached in claim response
+	_spin_nvr.tmp:59, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 3.18 seconds
+pan: rate 557862.58 states/second

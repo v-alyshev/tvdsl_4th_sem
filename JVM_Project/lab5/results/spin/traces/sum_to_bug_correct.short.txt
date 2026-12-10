@@ -1,0 +1,16 @@
+B3 READ  -> tmp=4
+B3 WRITE IN=0 -> 4
+B2 READ  -> tmp=5
+B1 READ  -> tmp=7
+B1 WRITE IN=0 -> 7
+B2 WRITE IN=0 -> 5
+B1 READ  -> tmp=7
+B1 WRITE IN=7 -> 7
+B0 READ  -> tmp=2
+B0 WRITE IN=0 -> 2
+spin: trail ends after 25 steps
+Итоговые значения IN:
+  IN[0] = 2
+  IN[1] = 7
+  IN[2] = 5
+  IN[3] = 4

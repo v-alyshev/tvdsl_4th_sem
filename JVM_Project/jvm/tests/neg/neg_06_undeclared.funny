@@ -1,0 +1,6 @@
+// имена: необъявленная переменная, повторное объявление
+function f(n: int) returns r: int {
+    var t: int = 1;
+    var t: int = 2;
+    r = y + t;
+}

@@ -1,0 +1,13 @@
+// A branch, plus short-circuit of and/or (the RHS can divide by zero).
+function branch(x: int) returns r: int {
+  r = 0;
+  if (x > 0) {
+    r = x + 0;
+  } else {
+    r = 10 * 0 - x;
+  }
+}
+
+function short_circuit(x: int) returns r: bool {
+  r = x == 0 or (10 / x > 1);
+}

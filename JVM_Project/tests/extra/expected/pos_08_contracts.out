@@ -1,0 +1,17 @@
+(no diagnostics)
+0 error(s), 0 warning(s)
+
+=== annotated AST ===
+(program
+  (function div (params a:int b:int) (returns q:int)  ; func(int, int) -> int
+    (requires (and (!= b:int 0:int):bool (>= a:int 0:int):bool):bool)
+    (ensures (<= (* q:int b:int):int a:int):bool)
+    (block
+      (assume (> b:int 0:int):bool)
+      (= q:int 0:int)
+      (var rest:int [inferred] a:int)
+      (while (>= rest:int b:int):bool (invariant (and (>= rest:int 0:int):bool (== (+ (* q:int b:int):int rest:int):int a:int):bool):bool)
+        (block
+          (= rest:int (- rest:int b:int):int)
+          (= q:int (+ q:int 1:int):int)))
+      (assert (< rest:int b:int):bool))))

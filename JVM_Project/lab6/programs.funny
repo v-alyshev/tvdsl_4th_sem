@@ -1,0 +1,83 @@
+// Лабораторная №6: логика Хоара и слабые предусловия.
+// Четыре функции, по одной на каждую роль из памятки HW6:
+//   clamp - линейный wp (только ветвления), sum_to - накопитель,
+//   min_arr - кванторы (массив), mul - самостоятельный инвариант (if внутри while).
+// ЗАЩИТА_HW6_В19: Ветвления: clamp (if-else, вложенный), min_arr и mul (if без else в цикле).
+//                 Циклы: sum_to, min_arr, mul. Данные: скаляры и массив a (только чтение).
+// Импликация A ==> B в Funny записывается как  not A or B  (оператора ==> в языке нет).
+// Вариант цикла (для полной корректности) задаётся комментарием  // decreases: <выражение>
+// в строке с while; части спецификации с кванторами - комментариями //@ requires/ensures
+// (над function) и //@ invariant (над while). Грамматику Funny менять не нужно.
+
+// 1. Ветвления (вложенный if): «зажать» x в отрезок [lo, hi].
+// ЗАЩИТА_HW6_В20: clamp доказан в стиле А (правила Хоара), остальные - в стиле Б (прямое wp).
+function clamp(x: int, lo: int, hi: int) returns r: int
+  requires lo <= hi
+  ensures (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi)
+{
+  if (x < lo) {
+    r = lo;
+  } else {
+    if (x > hi) {
+      r = hi;
+    } else {
+      r = x;
+    }
+  }
+}
+
+// 2. Цикл: сумма 1 + 2 + ... + n (формула Гаусса).
+function sum_to(n: int) returns s: int
+  requires n >= 0
+  ensures 2 * s == n * (n + 1)
+{
+  s = 0;
+  var i: int = 0;
+  // ЗАЩИТА_HW6_В13: Инвариант обобщением Q: в 2*s == n*(n+1) n заменено на i, плюс 0 <= i <= n.
+  // ЗАЩИТА_HW6_В15_ВАРИАНТ: Вариант n - i (комментарий decreases в строке while).
+  while (i < n) invariant 0 <= i and i <= n and 2 * s == i * (i + 1) {   // decreases: n - i
+    i = i + 1;
+    s = s + i;
+  }
+}
+
+// 3. Массив и кванторы: минимум массива. Q из двух половин:
+//    нижняя граница (m <= всех элементов) и достижимость (m - один из элементов).
+//    Кванторов в Funny нет, поэтому эти части записаны аннотациями //@ (их читает vcgen.py).
+//@ ensures forall k: 0 <= k and k < length(a) ==> m <= a[k]
+//@ ensures exists k: 0 <= k and k < length(a) and m == a[k]
+function min_arr(a: array<int>) returns m: int
+  requires length(a) > 0
+{
+  m = a[0];
+  var i: int = 1;
+  // ЗАЩИТА_HW6_В16: Две половины Q -> две половины I: нижняя граница (forall) и достижимость (exists).
+  // ЗАЩИТА_HW6_В17: Ограждение k < i; i начинается с 1, т.к. exists k < 0 ложно (m = a[0] до цикла).
+  //@ invariant forall k: 0 <= k and k < i ==> m <= a[k]
+  //@ invariant exists k: 0 <= k and k < i and m == a[k]
+  while (i < length(a)) invariant 1 <= i and i <= length(a) {   // decreases: length(a) - i
+    if (a[i] < m) {
+      m = a[i];
+    }
+    i = i + 1;
+  }
+}
+
+// 4. Цикл с ветвлением внутри: «русское крестьянское» умножение.
+//    y - (y / 2) * 2 - остаток от деления на 2 (оператора % в Funny нет).
+function mul(a: int, b: int) returns r: int
+  requires b >= 0
+  ensures r == a * b
+{
+  r = 0;
+  var x: int = a;
+  var y: int = b;
+  // ЗАЩИТА_HW6_В04_ЦИКЛ: if без else внутри цикла: вторая ветка - skip.
+  while (y > 0) invariant y >= 0 and r + x * y == a * b {   // decreases: y
+    if (y - (y / 2) * 2 == 1) {
+      r = r + x;
+    }
+    x = x * 2;
+    y = y / 2;
+  }
+}

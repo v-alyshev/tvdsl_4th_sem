@@ -1,0 +1,1 @@
+function f(a: int[], i: int) returns b: int[] { b = a; b[i] = b[i] + 1; b[i + 1] = 0; }

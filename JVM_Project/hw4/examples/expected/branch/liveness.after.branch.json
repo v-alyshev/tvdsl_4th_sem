@@ -1,0 +1,34 @@
+{
+  "blocks": {
+    "branch_entry": {
+      "in": [
+        "x@0"
+      ],
+      "out": [
+        "x@0"
+      ]
+    },
+    "branch_if_true_1": {
+      "in": [
+        "x@0"
+      ],
+      "out": [
+        "r@1"
+      ]
+    },
+    "branch_if_false_2": {
+      "in": [
+        "x@0"
+      ],
+      "out": [
+        "r@1"
+      ]
+    },
+    "branch_if_end_3": {
+      "in": [
+        "r@1"
+      ],
+      "out": []
+    }
+  }
+}

@@ -1,0 +1,7 @@
+// неверные аргументы: число и типы
+function add(a: int, b: int) returns r: int { r = a + b; }
+function f() returns r: int {
+    r = add(1);
+    r = add(true, 2);
+    r = nope(1);
+}

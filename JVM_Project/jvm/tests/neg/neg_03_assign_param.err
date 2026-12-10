@@ -1,0 +1,2 @@
+error[E211]: cannot assign to parameter 'x' at 3:5 (parameters are read-only; use a local: var t = x;)
+error[E211]: cannot modify parameter array 'a' at 4:5 (parameters are read-only; copy it first: var b = a; b[i] = v;)

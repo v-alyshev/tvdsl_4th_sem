@@ -1,0 +1,4 @@
+error[E103]: use of undeclared 'later' at 3:7 (it is declared later, at 4:7)
+error[E103]: use of undeclared 'y' at 5:11 (it is declared later, at 6:7)
+error[E103]: use of undeclared 'self_ref' at 7:18 ('self_ref' is used in its own initializer)
+3 error(s), 0 warning(s)

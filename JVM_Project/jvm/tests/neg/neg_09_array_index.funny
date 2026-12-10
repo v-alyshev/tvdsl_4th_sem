@@ -1,0 +1,5 @@
+// индексация: индекс bool, индексация не-массива
+function f(a: int[], x: int) returns r: int {
+    r = a[true];
+    r = x[0];
+}

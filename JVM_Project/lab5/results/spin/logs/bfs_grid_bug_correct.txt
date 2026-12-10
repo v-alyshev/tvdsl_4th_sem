@@ -1,0 +1,36 @@
+pan: ltl formula correct
+Depth=      10 States= 5.01e+03 Transitions= 6.94e+03 Memory=   129.074	
+Depth=      20 States= 6.32e+04 Transitions= 8.43e+04 Memory=   138.449	t=     0.05 R=   1e+06
+Depth=      30 States= 3.24e+05 Transitions= 4.28e+05 Memory=   177.121	t=     0.33 R=   1e+06
+pan:1: assertion violated  !( !(( !(((((((((((((( !(dirty[0])&& !(busy[0]))&& !(dirty[1]))&& !(busy[1]))&& !(dirty[2]))&& !(busy[2]))&& !(dirty[3]))&& !(busy[3]))&& !(dirty[4]))&& !(busy[4]))&& !(dirty[5]))&& !(busy[5]))&& !(dirty[6]))&& !(busy[6])))||(((((((IN[0]==12)&&(IN[1]==29))&&(IN[2]==29))&&(IN[3]==31))&&(IN[4]==31))&&(IN[5]==29))&&(IN[6]==16))))) (at depth 38)
+pan: wrote model.pml.trail
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+	+ Breadth-First Search
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (correct)
+	assertion violations	+ (if within scope of claim)
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	- (disabled by never claim)
+
+State-vector 100 byte, depth reached 38, errors: 1
+   818470 states, stored
+	  190110 nominal states (stored-atomic)
+   295630 states, matched
+  1114100 transitions (= stored+matched)
+   628360 atomic steps
+hash conflicts:      5150 (resolved)
+
+Stats on memory usage (in Megabytes):
+   99.911	equivalent memory usage for states (stored*(State-vector + overhead))
+  115.321	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+  243.234	total actual memory usage
+
+
+
+pan: elapsed time 0.86 seconds
+pan: rate  951709.3 states/second

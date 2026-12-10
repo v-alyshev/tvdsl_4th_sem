@@ -1,0 +1,23 @@
+// Арифметика int (JVM int32): приоритеты, деление с усечением к нулю, переполнение.
+function calc(x: int, y: int) returns r: int {
+    r = x + y * 2 - (x - y) / 3;
+}
+
+function div(a: int, b: int) returns q: int {
+    q = a / b;                      // b == 0 -> java.lang.ArithmeticException
+}
+
+function neg_div() returns r: int {
+    r = -7 / 2;                     // -3: усечение к нулю, как в Java
+}
+
+function overflow() returns r: int {
+    var big: int = 2147483647;
+    r = big + 1;                    // -2147483648: переполнение по модулю 2^32
+}
+
+function consts() returns r: int {
+    var a = 2 * 3 + 4;              // свёртка констант: 10
+    var b = a * 1 + 0;              // алгебра: a
+    r = b * b - 100;                // 0
+}

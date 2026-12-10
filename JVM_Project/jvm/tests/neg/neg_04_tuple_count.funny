@@ -1,0 +1,13 @@
+// кортежи: неверное число имён, вызов в выражении, кортеж из не-вызова
+function divmod(a: int, b: int) returns q: int, r: int {
+    q = a / b;
+    r = a - q * b;
+}
+function use(n: int) returns s: int {
+    var q: int;
+    var r: int;
+    var z: int;
+    q, r, z = divmod(n, 3);
+    s = divmod(n, 3);
+    q, r = n;
+}

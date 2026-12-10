@@ -1,0 +1,6 @@
+warning[W302]: local variable 'q' is never read at 7:9
+warning[W302]: local variable 'r' is never read at 8:9
+warning[W302]: local variable 'z' is never read at 9:9
+error[E212]: function 'divmod' returns 2 values, but 3 names are assigned at 10:5 (results: (int, int))
+error[E212]: function 'divmod' returns 2 values and cannot be used in an expression at 11:9 (use a tuple assignment: q, r = divmod(...);)
+error[E212]: tuple assignment needs a call of a function with 2 results at 12:12 (the right side has type int)

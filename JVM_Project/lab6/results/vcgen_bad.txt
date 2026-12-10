@@ -1,0 +1,103 @@
+=== clamp_bug ===
+P: lo <= hi
+Q: (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi)
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    lo <= hi ==> (x < lo ==> (x < lo or x > hi or lo == x) and (x <= hi or lo == hi)) and (not (x < lo) ==> (x > hi ==> (x < lo or x > hi or lo == x) and (x <= hi or lo == hi)) and (not (x > hi) ==> (x >= lo or x == lo) and (x <= hi or x == hi)))
+    z3: ОПРОВЕРГНУТО (lo=-1, hi=0, x=1); перебор (729 точек): НАРУШЕНО при lo=-4, hi=-3, x=-2
+
+=== sum_weak ===
+P: n >= 0
+Q: 2 * s == n * (n + 1)
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    true
+    z3: ДОКАЗАНО; перебор (без переменных): верно
+VC2 [while@28: I сохраняется]  (I and c ==> wp(тело, I))
+    0 <= i and 2 * s == i * (i + 1) and i < n ==> 0 <= i + 1 and 2 * (s + (i + 1)) == (i + 1) * (i + 2)
+    z3: ДОКАЗАНО; перебор (729 точек): верно
+VC3 [while@28: I на выходе даёт Q]  (I and not c ==> Q)
+    0 <= i and 2 * s == i * (i + 1) and not (i < n) ==> 2 * s == n * (n + 1)
+    z3: ОПРОВЕРГНУТО (i=0, s=0, n=-5); перебор (729 точек): НАРУШЕНО при i=0, s=0, n=-4
+VC4 [while@28: вариант >= 0]  (I and c ==> V >= 0)
+    0 <= i and 2 * s == i * (i + 1) and i < n ==> n - i >= 0
+    z3: ДОКАЗАНО; перебор (729 точек): верно
+VC5 [while@28: вариант убывает]  (I and c and V0 == V ==> wp(тело, V < V0))
+    0 <= i and 2 * s == i * (i + 1) and i < n and V0 == n - i ==> n - (i + 1) < V0
+    z3: ДОКАЗАНО; перебор (6561 точек): верно
+
+=== div_noterm ===
+P: a >= 0 and b > 0
+Q: q * b <= a and a < (q + 1) * b
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    a >= 0 and b > 0 ==> a == 0 * b + a and a >= 0
+    z3: ДОКАЗАНО; перебор (81 точек): верно
+VC2 [while@42: I сохраняется]  (I and c ==> wp(тело, I))
+    a == q * b + r and r >= 0 and r >= b ==> a == (q + 1) * b + (r - b) and r - b >= 0
+    z3: ДОКАЗАНО; перебор (6561 точек): верно
+VC3 [while@42: I на выходе даёт Q]  (I and not c ==> Q)
+    a == q * b + r and r >= 0 and not (r >= b) ==> q * b <= a and a < (q + 1) * b
+    z3: ДОКАЗАНО; перебор (6561 точек): верно
+VC4 [while@42: вариант >= 0]  (I and c ==> V >= 0)
+    a == q * b + r and r >= 0 and r >= b ==> r >= 0
+    z3: ДОКАЗАНО; перебор (6561 точек): верно
+VC5 [while@42: вариант убывает]  (I and c and V0 == V ==> wp(тело, V < V0))
+    a == q * b + r and r >= 0 and r >= b and V0 == r ==> r - b < V0
+    z3: ОПРОВЕРГНУТО (a=0, q=0, b=0, r=0, V0=0); перебор (59049 точек): НАРУШЕНО при a=-4, q=1, b=-4, r=0, V0=0
+
+=== min_half ===
+P: length(a) > 0
+Q: (forall k: 0 <= k and k < length(a) ==> m <= a[k]) and (exists k: 0 <= k and k < length(a) and m == a[k])
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    length(a) > 0 ==> 0 < length(a) and 1 <= length(a) and (forall k: 0 <= k and k < 1 ==> a[0] <= a[k])
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+VC2 [while@60: I сохраняется]  (I and c ==> wp(тело, I))
+    1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and i < length(a) ==> 0 <= i and i < length(a) and (a[i] < m ==> 0 <= i and i < length(a) and 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> a[i] <= a[k])) and (not (a[i] < m) ==> 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> m <= a[k]))
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+VC3 [while@60: I на выходе даёт Q]  (I and not c ==> Q)
+    1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and not (i < length(a)) ==> (forall k: 0 <= k and k < length(a) ==> m <= a[k]) and (exists k: 0 <= k and k < length(a) and m == a[k])
+    z3: ОПРОВЕРГНУТО (i=1, a=[11798], m=11797); перебор (50000 точек): НАРУШЕНО при i=3, a=[-3, 0, -2], m=-4
+VC4 [while@60: вариант >= 0]  (I and c ==> V >= 0)
+    1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and i < length(a) ==> length(a) - i >= 0
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+VC5 [while@60: вариант убывает]  (I and c and V0 == V ==> wp(тело, V < V0))
+    1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and i < length(a) and V0 == length(a) - i ==> 0 <= i and i < length(a) and (a[i] < m ==> 0 <= i and i < length(a) and length(a) - (i + 1) < V0) and (not (a[i] < m) ==> length(a) - (i + 1) < V0)
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+
+=== trap ===
+P: n >= 0
+Q: i == n
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    n >= 0 ==> 0 <= n
+    z3: ДОКАЗАНО; перебор (9 точек): верно
+VC2 [while@77: I сохраняется]  (I and c ==> wp(тело, I))
+    0 <= i and i <= n and i < n ==> 0 <= i and i <= n
+    z3: ДОКАЗАНО; перебор (81 точек): верно
+VC3 [while@77: I на выходе даёт Q]  (I and not c ==> Q)
+    0 <= i and i <= n and not (i < n) ==> i == n
+    z3: ДОКАЗАНО; перебор (81 точек): верно
+VC4 [while@77: вариант >= 0]  (I and c ==> V >= 0)
+    0 <= i and i <= n and i < n ==> n - i >= 0
+    z3: ДОКАЗАНО; перебор (81 точек): верно
+VC5 [while@77: вариант убывает]  (I and c and V0 == V ==> wp(тело, V < V0))
+    0 <= i and i <= n and i < n and V0 == n - i ==> n - i < V0
+    z3: ОПРОВЕРГНУТО (i=0, n=1, V0=1); перебор (729 точек): НАРУШЕНО при i=0, n=1, V0=1
+
+=== sum_true ===
+P: n >= 0
+Q: 2 * s == n * (n + 1)
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    true
+    z3: ДОКАЗАНО; перебор (без переменных): верно
+VC2 [while@91: I сохраняется]  (I and c ==> wp(тело, I))
+    true
+    z3: ДОКАЗАНО; перебор (без переменных): верно
+VC3 [while@91: I на выходе даёт Q]  (I and not c ==> Q)
+    not (i < n) ==> 2 * s == n * (n + 1)
+    z3: ОПРОВЕРГНУТО (i=1, n=1, s=0); перебор (729 точек): НАРУШЕНО при i=-4, n=-4, s=-4
+VC4 [while@91: вариант >= 0]  (I and c ==> V >= 0)
+    i < n ==> n - i >= 0
+    z3: ДОКАЗАНО; перебор (81 точек): верно
+VC5 [while@91: вариант убывает]  (I and c and V0 == V ==> wp(тело, V < V0))
+    i < n and V0 == n - i ==> n - (i + 1) < V0
+    z3: ДОКАЗАНО; перебор (729 точек): верно
+
+Итог: не выполнено VC: 6

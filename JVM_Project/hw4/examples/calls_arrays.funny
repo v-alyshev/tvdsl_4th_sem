@@ -1,0 +1,12 @@
+// User calls, builtins, array_get/array_set, reference aliasing, nested arrays.
+function increment(a: int[]) returns r: int {
+  a[0] = a[0] + 1;
+  r = a[0];
+}
+
+function use() returns r: int {
+  var a: int[] = [1, 2, 3];
+  var b: int[] = a;
+  var x: int = increment(a);
+  r = x + b[0] + length(a) + length(str(x));
+}

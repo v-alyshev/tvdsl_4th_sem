@@ -1,0 +1,14 @@
+// Демо ошибок:  python3 main.py demo_errors.funny --semantic > /dev/null
+function add(a: int, b: int) returns r: int { r = a + b; }
+
+function f(x: int) returns r: int {
+  r = y;                       // use of undeclared 'y'
+  var b: bool = 1;             // cannot assign int to bool
+  var b: int = 2;              // redeclaration of 'b'
+  if (x) { r = 1; }            // if condition must be bool, got int
+  r = add(1);                  // function 'add' expects 2 args, got 1
+  r = add(true, 2);            // argument 1 of 'add': expected int, got bool
+  r = foo(3);                  // unknown function 'foo'
+  r = x[0];                    // cannot index int
+  r = y + 1 + z;               // ровно 2 ошибки (y, z), а не 5
+}

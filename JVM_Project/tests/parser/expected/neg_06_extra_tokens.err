@@ -1,0 +1,1 @@
+error: expected '(' after function name 'extra' but got end of input at 2:1 ('function' is optional: an identifier at top level starts a function)

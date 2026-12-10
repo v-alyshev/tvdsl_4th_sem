@@ -1,0 +1,4 @@
+warning[W302]: local variable 'b' is never read at 3:9
+error[E201]: cannot assign int to bool at 3:19
+error[E202]: if condition must be bool, got int at 4:9
+error[E201]: cannot assign array<int> to int at 5:5

@@ -1,0 +1,11 @@
+digraph "cfg_f" {
+  node [shape=box, fontname="monospace"];
+  "f_entry" [label="f_entry:\l%t1 = const 2 : int\l%t2 = const 3 : int\l%t3 = %t1 * %t2\la@2 = move %t3\l%t4 = const 1 : int\l%t5 = a@2 * %t4\lb@3 = move %t5\l%t6 = x@0 + a@2\l%t7 = %t6 + b@3\lr@1 = move %t7\l%t8 = const 0 : int\l%t9 = x@0 > %t8\lbranch %t9 ? f_if_true_1 : f_if_false_2\l"];
+  "f_entry" -> "f_if_false_2";
+  "f_entry" -> "f_if_true_1";
+  "f_if_true_1" [label="f_if_true_1:\ljump f_if_end_3\l"];
+  "f_if_true_1" -> "f_if_end_3";
+  "f_if_false_2" [label="f_if_false_2:\l%t10 = const 0 : int\lr@1 = move %t10\ljump f_if_end_3\l"];
+  "f_if_false_2" -> "f_if_end_3";
+  "f_if_end_3" [label="f_if_end_3:\lreturn r@1\l"];
+}

@@ -1,0 +1,11 @@
+// ошибки массивов: индекс не int, индексация не массива, запись не того типа, неоднородный литерал
+function f(a: int[], n: int, s: string) returns r: int {
+  r = a[true];
+  r = n[0];
+  r = s[1];
+  a[0] = "zero";
+  a["i"] = 1;
+  n[0] = 1;
+  var mix = [1, "two", 3];
+  var nested = [[1], [true]];
+}

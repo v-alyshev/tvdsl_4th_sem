@@ -1,0 +1,9 @@
+function arithmetic(x@0:int) -> int:
+arithmetic_entry:
+  %t7 = move x@0
+  y@3 = move %t7
+  %t16 = move y@3
+  %t17 = %t16 + 15
+  %t19 = move %t17
+  r@1 = move %t19
+  return r@1

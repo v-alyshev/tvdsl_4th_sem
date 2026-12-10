@@ -1,0 +1,6 @@
+warning[W303]: return variable 'r' is never assigned at 3:28
+warning[W302]: local variable 'p' is never read at 4:9
+warning[W302]: local variable 'q' is never read at 5:9
+error[E201]: cannot assign bool to int at 6:8 ('q' receives a result of 'pair')
+error[E211]: cannot assign to parameter 'x' at 7:5 (parameters are read-only; use a local: var t = x;)
+error[E201]: cannot assign bool to int at 7:8 ('q' receives a result of 'pair')

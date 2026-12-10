@@ -1,0 +1,30 @@
+graph interference {
+  node [shape=circle, fontname="monospace"];
+  "%t1" [label="%t1\nint\nc0"];
+  "%t10" [label="%t10\nint\nc0"];
+  "%t11" [label="%t11\nint\nc1"];
+  "%t12" [label="%t12\nint\nc2"];
+  "%t13" [label="%t13\nint\nc1"];
+  "%t14" [label="%t14\nint\nc0"];
+  "%t15" [label="%t15\nint\nc0"];
+  "%t16" [label="%t16\nint\nc0"];
+  "%t17" [label="%t17\nint\nc0"];
+  "%t18" [label="%t18\nint\nc1"];
+  "%t19" [label="%t19\nint\nc0"];
+  "%t2" [label="%t2\nint\nc1"];
+  "%t3" [label="%t3\nint\nc0"];
+  "%t4" [label="%t4\nint\nc1"];
+  "%t5" [label="%t5\nint\nc0"];
+  "%t6" [label="%t6\nint\nc0"];
+  "%t7" [label="%t7\nint\nc0"];
+  "%t8" [label="%t8\nint\nc0"];
+  "%t9" [label="%t9\nint\nc1"];
+  "%t1" -- "%t2";
+  "%t10" -- "%t11";
+  "%t10" -- "%t12";
+  "%t10" -- "%t13";
+  "%t11" -- "%t12";
+  "%t17" -- "%t18";
+  "%t3" -- "%t4";
+  "%t8" -- "%t9";
+}

@@ -1,0 +1,2 @@
+error[E206]: array index must be int, got bool at 3:11
+error[E207]: cannot index int at 4:9 (only arrays can be indexed)

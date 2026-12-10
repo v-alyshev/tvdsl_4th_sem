@@ -1,0 +1,25 @@
+(no diagnostics)
+0 error(s), 0 warning(s)
+
+=== annotated AST ===
+(program
+  (function sum (params a:array<int>) (returns s:int)  ; func(array<int>) -> int
+    (block
+      (= s:int 0:int)
+      (var i:int [inferred] 0:int)
+      (while (< i:int (call length a:array<int>):int):bool (invariant (>= i:int 0:int):bool)
+        (block
+          (= s:int (+ s:int (index a:array<int> i:int):int):int)
+          (= i:int (+ i:int 1:int):int)))))
+  (function set_first (params a:array<int> v:int) (returns b:array<int>)  ; func(array<int>, int) -> array<int>
+    (requires (> (call length a:array<int>):int 0:int):bool)
+    (ensures (== (index b:array<int> 0:int):int v:int):bool)
+    (block
+      (= b:array<int> a:array<int>)
+      (= (index b:array<int> 0:int):int v:int)))
+  (function demo (params) (returns r:int)  ; func() -> int
+    (block
+      (var xs:array<int> [inferred] (array 3:int 1:int 4:int 1:int 5:int):array<int>)
+      (= (index xs:array<int> 2:int):int 10:int)
+      (var words:array<string> (array "a":string "b":string):array<string>)
+      (= r:int (+ (+ (call sum xs:array<int>):int (call length words:array<string>):int):int (call length (call set_first xs:array<int> 7:int):array<int>):int):int))))

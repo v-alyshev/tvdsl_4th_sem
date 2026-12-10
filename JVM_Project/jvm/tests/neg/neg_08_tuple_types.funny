@@ -1,0 +1,8 @@
+// кортежи: типы компонент и запись в параметр через кортеж
+function pair() returns a: int, b: bool { a = 1; b = true; }
+function f(x: int) returns r: int {
+    var p: int;
+    var q: int;
+    p, q = pair();
+    x, q = pair();
+}

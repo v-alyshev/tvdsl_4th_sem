@@ -1,0 +1,1 @@
+error[E303]: integer literal 3000000000 does not fit in JVM int at 4:9 (int is 32-bit: -2147483648 .. 2147483647)

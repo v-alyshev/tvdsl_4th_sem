@@ -1,0 +1,294 @@
+{
+  "node": "Program",
+  "functions": [
+    {
+      "node": "Function",
+      "name": "first",
+      "params": [
+        "a"
+      ],
+      "returns": "r",
+      "requires": {
+        "node": "BinaryOp",
+        "op": ">",
+        "left": {
+          "node": "Call",
+          "name": "length",
+          "args": [
+            {
+              "node": "Ident",
+              "name": "a",
+              "type": "array<int>",
+              "ref": "param",
+              "decl": "2:16",
+              "pos": "3:19"
+            }
+          ],
+          "type": "int",
+          "signature": "func(array<int>) -> int",
+          "callee": "builtin",
+          "pos": "3:12"
+        },
+        "right": {
+          "node": "Int",
+          "value": 0,
+          "type": "int",
+          "pos": "3:24"
+        },
+        "type": "bool",
+        "signature": "func(int, int) -> bool",
+        "pos": "3:12"
+      },
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "r",
+              "type": "int",
+              "ref": "return",
+              "decl": "2:39",
+              "pos": "5:3"
+            },
+            "value": {
+              "node": "ArrayIndex",
+              "base": {
+                "node": "Ident",
+                "name": "a",
+                "type": "array<int>",
+                "ref": "param",
+                "decl": "2:16",
+                "pos": "5:7"
+              },
+              "index": {
+                "node": "Int",
+                "value": 0,
+                "type": "int",
+                "pos": "5:9"
+              },
+              "type": "int",
+              "pos": "5:7"
+            },
+            "pos": "5:3"
+          },
+          {
+            "node": "Assign",
+            "target": {
+              "node": "ArrayIndex",
+              "base": {
+                "node": "Ident",
+                "name": "a",
+                "type": "array<int>",
+                "ref": "param",
+                "decl": "2:16",
+                "pos": "6:3"
+              },
+              "index": {
+                "node": "Int",
+                "value": 0,
+                "type": "int",
+                "pos": "6:5"
+              },
+              "type": "int",
+              "pos": "6:3"
+            },
+            "value": {
+              "node": "BinaryOp",
+              "op": "+",
+              "left": {
+                "node": "Ident",
+                "name": "r",
+                "type": "int",
+                "ref": "return",
+                "decl": "2:39",
+                "pos": "6:10"
+              },
+              "right": {
+                "node": "Int",
+                "value": 1,
+                "type": "int",
+                "pos": "6:14"
+              },
+              "type": "int",
+              "signature": "func(int, int) -> int",
+              "pos": "6:10"
+            },
+            "pos": "6:3"
+          }
+        ],
+        "pos": "4:1"
+      },
+      "param_types": [
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 1,
+          "pos": "2:19"
+        }
+      ],
+      "returns_type": {
+        "node": "TypeName",
+        "base": "int",
+        "dims": 0,
+        "pos": "2:42"
+      },
+      "type": "func(array<int>) -> int",
+      "pos": "2:1"
+    },
+    {
+      "node": "Function",
+      "name": "cell",
+      "params": [
+        "m",
+        "i",
+        "j"
+      ],
+      "returns": "v",
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "v",
+              "type": "int",
+              "ref": "return",
+              "decl": "9:61",
+              "pos": "10:3"
+            },
+            "value": {
+              "node": "ArrayIndex",
+              "base": {
+                "node": "ArrayIndex",
+                "base": {
+                  "node": "Ident",
+                  "name": "m",
+                  "type": "array<array<int>>",
+                  "ref": "param",
+                  "decl": "9:15",
+                  "pos": "10:7"
+                },
+                "index": {
+                  "node": "Ident",
+                  "name": "i",
+                  "type": "int",
+                  "ref": "param",
+                  "decl": "9:37",
+                  "pos": "10:9"
+                },
+                "type": "array<int>",
+                "pos": "10:7"
+              },
+              "index": {
+                "node": "Ident",
+                "name": "j",
+                "type": "int",
+                "ref": "param",
+                "decl": "9:45",
+                "pos": "10:12"
+              },
+              "type": "int",
+              "pos": "10:7"
+            },
+            "pos": "10:3"
+          },
+          {
+            "node": "Assign",
+            "target": {
+              "node": "ArrayIndex",
+              "base": {
+                "node": "ArrayIndex",
+                "base": {
+                  "node": "Ident",
+                  "name": "m",
+                  "type": "array<array<int>>",
+                  "ref": "param",
+                  "decl": "9:15",
+                  "pos": "11:3"
+                },
+                "index": {
+                  "node": "Ident",
+                  "name": "i",
+                  "type": "int",
+                  "ref": "param",
+                  "decl": "9:37",
+                  "pos": "11:5"
+                },
+                "type": "array<int>",
+                "pos": "11:3"
+              },
+              "index": {
+                "node": "Ident",
+                "name": "j",
+                "type": "int",
+                "ref": "param",
+                "decl": "9:45",
+                "pos": "11:8"
+              },
+              "type": "int",
+              "pos": "11:3"
+            },
+            "value": {
+              "node": "BinaryOp",
+              "op": "*",
+              "left": {
+                "node": "Ident",
+                "name": "v",
+                "type": "int",
+                "ref": "return",
+                "decl": "9:61",
+                "pos": "11:13"
+              },
+              "right": {
+                "node": "Int",
+                "value": 2,
+                "type": "int",
+                "pos": "11:17"
+              },
+              "type": "int",
+              "signature": "func(int, int) -> int",
+              "pos": "11:13"
+            },
+            "pos": "11:3"
+          }
+        ],
+        "pos": "9:68"
+      },
+      "param_types": [
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 2,
+          "pos": "9:18"
+        },
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 0,
+          "pos": "9:40"
+        },
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 0,
+          "pos": "9:48"
+        }
+      ],
+      "returns_type": {
+        "node": "TypeName",
+        "base": "int",
+        "dims": 0,
+        "pos": "9:64"
+      },
+      "type": "func(array<array<int>>, int, int) -> int",
+      "pos": "9:1"
+    }
+  ],
+  "pos": "1:1"
+}

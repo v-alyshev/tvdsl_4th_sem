@@ -1,0 +1,13 @@
+// операторы с операндами неподходящих типов
+function f(n: int, s: string, b: bool, a: int[]) returns r: int {
+  r = n + b;
+  r = n - s;
+  r = length("x" + n);
+  b = not n;
+  r = -s;
+  b = b and n;
+  b = s < 1;
+  b = n == s;
+  b = a < a;
+  r = n * true / 2;
+}

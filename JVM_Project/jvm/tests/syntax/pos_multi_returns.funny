@@ -1,0 +1,2 @@
+function divmod(a: int, b: int) returns q: int, r: int { q = a / b; r = a - q * b; }
+use(n: int) returns s: int { var q: int; var r: int; q, r = divmod(n, 7); s = q + r; }

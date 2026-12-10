@@ -1,0 +1,28 @@
+// Контракты. Без флага не влияют на выполнение; с --runtime-asserts нарушение -> AssertionError.
+function isqrt(n: int) returns r: int
+  requires n >= 0
+  ensures r * r <= n and n < (r + 1) * (r + 1)
+{
+    r = 0;
+    while ((r + 1) * (r + 1) <= n) invariant r * r <= n {
+        r = r + 1;
+    }
+}
+
+// Специально неверный ensures: верно только при x >= 0.
+function bad_abs(x: int) returns r: int
+  ensures r >= 0
+{
+    r = x;
+}
+
+function checked_div(a: int, b: int) returns q: int {
+    assume b != 0;
+    q = a / b;
+    assert q * b <= a or a < 0;
+}
+
+function assert_demo(x: int) returns r: int {
+    assert x != 13;            // нарушение -> AssertionError только с --runtime-asserts
+    r = x + 1;
+}

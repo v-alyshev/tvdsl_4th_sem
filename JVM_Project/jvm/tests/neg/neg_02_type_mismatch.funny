@@ -1,0 +1,6 @@
+// типы: bool в int, int в условие, массив вместо int
+function f(x: int, a: int[]) returns r: int {
+    var b: bool = x;
+    if (x) { r = 1; }
+    r = a;
+}

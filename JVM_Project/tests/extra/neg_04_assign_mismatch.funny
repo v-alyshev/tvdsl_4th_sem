@@ -1,0 +1,11 @@
+// несовместимые типы при присваивании и инициализации
+function f(n: int, s: string, a: int[]) returns r: bool {
+  var x: int = true;
+  var y: string = 42;
+  n = s;
+  a = [true];
+  r = n;
+  var z = 1;
+  z = "one";
+  var m: int[][] = [1, 2];
+}

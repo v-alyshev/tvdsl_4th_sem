@@ -1,0 +1,46 @@
+// Несколько результатов: кортеж int[] (по умолчанию) или record-класс (--tuple-abi record).
+function divmod(a: int, b: int) returns q: int, r: int {
+    q = a / b;
+    r = a - q * b;
+}
+
+function minmax(a: int[]) returns lo: int, hi: int
+  requires length(a) > 0
+{
+    lo = a[0];
+    hi = a[0];
+    var i: int = 1;
+    while (i < length(a)) {
+        if (a[i] < lo) { lo = a[i]; }
+        if (a[i] > hi) { hi = a[i]; }
+        i = i + 1;
+    }
+}
+
+function swap3(x: int, y: int, z: int) returns a: int, b: int, c: int {
+    a = z;
+    b = x;
+    c = y;
+}
+
+function use_divmod(n: int) returns s: int {
+    var q: int;
+    var r: int;
+    q, r = divmod(n, 10);
+    s = q * 100 + r;
+}
+
+function spread(a: int[]) returns d: int {
+    var lo; var hi;            // типы выводятся из кортежа: int, int
+    lo, hi = minmax(a);
+    d = hi - lo;
+}
+
+function digits_sum(n: int) returns s: int {    // кортеж в цикле
+    var rest = n;
+    var d: int;
+    while (rest > 0) {
+        rest, d = divmod(rest, 10);
+        s = s + d;
+    }
+}
