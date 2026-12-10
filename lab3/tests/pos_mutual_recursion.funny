@@ -1,0 +1,12 @@
+// 9. взаимные вызовы a <-> b: работает благодаря двум проходам (сигнатуры собраны заранее)
+function is_even(n: int) returns r: bool
+  requires n >= 0
+{
+  if (n == 0) { r = true; } else { r = is_odd(n - 1); }
+}
+
+function is_odd(n: int) returns r: bool
+  requires n >= 0
+{
+  if (n == 0) { r = false; } else { r = is_even(n - 1); }
+}

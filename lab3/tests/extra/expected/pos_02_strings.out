@@ -1,0 +1,19 @@
+(no diagnostics)
+0 error(s), 0 warning(s)
+
+=== annotated AST ===
+(program
+  (function greet (params name:string times:int) (returns msg:string)  ; func(string, int) -> string
+    (requires (>= times:int 0:int):bool)
+    (block
+      (= msg:string "":string)
+      (var i:int 0:int)
+      (while (< i:int times:int):bool (invariant (and (>= i:int 0:int):bool (<= i:int times:int):bool):bool)
+        (block
+          (= msg:string (+ (+ (+ msg:string "Hello, ":string):string name:string):string "! ":string):string)
+          (= i:int (+ i:int 1:int):int)))))
+  (function describe (params n:int ok:bool) (returns s:string)  ; func(int, bool) -> string
+    (block
+      (= s:string (+ (+ (+ "n=":string (call str n:int):string):string ", ok=":string):string (call str ok:bool):string):string)
+      (assert (> (call length s:string):int 0:int):bool)
+      (assert (and (< "abc":string "abd":string):bool (!= s:string "":string):bool):bool))))

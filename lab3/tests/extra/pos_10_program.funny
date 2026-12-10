@@ -1,0 +1,32 @@
+// небольшая программа целиком: поиск, разворот, проверка палиндрома
+function index_of(a: string[], x: string) returns k: int
+  ensures k >= -1
+{
+  k = -1;
+  var i = 0;
+  var found = false;
+  while (i < length(a) and not found) invariant i >= 0 {
+    if (a[i] == x) { k = i; found = true; }
+    i = i + 1;
+  }
+}
+
+function reverse(a: int[]) returns b: int[]
+  ensures length(b) == length(a)
+{
+  b = a;
+  var i = 0;
+  var n = length(a);
+  while (i < n) invariant i >= 0 and i <= n {
+    b[i] = a[n - 1 - i];
+    i = i + 1;
+  }
+}
+
+function is_palindrome(a: int[]) returns ok: bool {
+  ok = reverse(a) == a;
+}
+
+function report(a: int[], names: string[]) returns s: string {
+  s = "pal=" + str(is_palindrome(a)) + ", pos=" + str(index_of(names, "bob"));
+}

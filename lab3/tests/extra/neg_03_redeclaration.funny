@@ -1,0 +1,14 @@
+// options: --implicit
+// повторные объявления: переменная, параметр, возвращаемая переменная, функция, встроенная функция
+function f(a: int, b: bool, a: string) returns b: int {
+  var x = 1;
+  var x = 2;
+  var a = 3;
+  y = 1;
+  var y: int = 2;
+  b = 0;
+}
+
+function f() returns r: int { r = 0; }
+
+function str(n: int) returns s: string { s = "x"; }

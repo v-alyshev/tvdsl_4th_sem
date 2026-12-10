@@ -1,0 +1,6 @@
+warning[W302]: local variable 'tmp' is never read at 5:9
+error[E101]: use of undeclared 'pos' at 7:7 ('pos' was declared at 4:9 in a block that has already ended)
+error[E101]: use of undeclared 'tmp' at 7:13 ('tmp' was declared at 5:9 in a block that has already ended)
+warning[W302]: local variable 'k' is never read at 8:23
+error[E101]: use of undeclared 'k' at 9:7 ('k' was declared at 8:23 in a block that has already ended)
+3 error(s), 2 warning(s)

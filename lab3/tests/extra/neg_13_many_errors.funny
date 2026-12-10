@@ -1,0 +1,17 @@
+// много ошибок разных видов: анализ не останавливается после первой
+function f(a: int, a: int) returns r: string
+  requires a
+{
+  var x: int = "s";
+  var y = undefined_var + 1;
+  r = 5;
+  if (x) { r = "ok"; }
+  r = g(1, 2);
+  x = h(true, "x");
+  var arr = [1, 2];
+  x = arr[false];
+  assert x + "a" == "1a";
+}
+
+function h(p: int) returns q: int { q = p; }
+function h(p: int) returns q: int { q = p; }

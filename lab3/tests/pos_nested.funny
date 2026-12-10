@@ -1,0 +1,14 @@
+// 5. вложенные блоки и области видимости: внутри видно внешнее, соседние блоки независимы
+function nest(x: int) returns r: int {
+  var y: int = 1;
+  if (x > 0) {
+    var z: int = x + y;
+    {
+      var w: int = z * 2;
+      r = w + x + y;
+    }
+  } else {
+    var z: bool = x == 0;
+    if (z) { r = y; } else { r = 0; }
+  }
+}

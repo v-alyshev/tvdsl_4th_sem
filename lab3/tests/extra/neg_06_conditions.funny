@@ -1,0 +1,13 @@
+// условия, инварианты, контракты должны быть bool
+function f(n: int, s: string) returns r: int
+  requires n
+  ensures s
+{
+  r = 0;
+  if (n) { r = 1; }
+  while (n + 1) invariant s {
+    r = r + 1;
+  }
+  assert r;
+  assume "yes";
+}

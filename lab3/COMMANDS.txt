@@ -1,0 +1,32 @@
+# все тесты сразу
+python3 run_tests.py
+
+# HW3: семантический анализ
+python3 main.py demo.funny --semantic --sexp
+python3 main.py demo.funny --semantic
+python3 main.py demo_errors.funny --semantic > /dev/null
+python3 main.py tests/neg_multiple_errors.funny --semantic > /dev/null
+python3 main.py tests/neg_no_cascade.funny --semantic > /dev/null
+python3 main.py tests/pos_var_infer.funny --semantic --sexp
+python3 main.py tests/pos_shadowing.funny --semantic --symbols
+python3 main.py tests/pos_shadowing.funny --semantic --warnings > /dev/null
+python3 main.py demo_errors.funny --semantic --codes > /dev/null
+python3 main.py demo.funny --semantic --report
+python3 main.py -e 'function f(x: int) returns r: int { r = y + 1 + z; }' --semantic > /dev/null
+
+# тесты по отдельности
+python3 main.py --test
+python3 main.py --test -v
+python3 -m unittest test_checker -v
+python3 -m unittest test_parser -v
+
+# HW2: парсер (без флага --semantic)
+python3 main.py demo.funny --sexp
+python3 main.py demo.funny --tokens
+python3 main.py demo.funny --sexp --desugar
+python3 main.py tests/parser/neg_12_many_errors.funny
+
+# грамматика LL(1)
+python3 main.py --grammar
+python3 main.py --table stmt
+python3 main.py --table type

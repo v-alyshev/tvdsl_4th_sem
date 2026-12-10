@@ -1,0 +1,290 @@
+{
+  "node": "Program",
+  "functions": [
+    {
+      "node": "Function",
+      "name": "add",
+      "params": [
+        "a",
+        "b"
+      ],
+      "returns": "r",
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "r",
+              "type": "int",
+              "ref": "return",
+              "decl": "2:38",
+              "pos": "3:3"
+            },
+            "value": {
+              "node": "BinaryOp",
+              "op": "+",
+              "left": {
+                "node": "Ident",
+                "name": "a",
+                "type": "int",
+                "ref": "param",
+                "decl": "2:14",
+                "pos": "3:7"
+              },
+              "right": {
+                "node": "Ident",
+                "name": "b",
+                "type": "int",
+                "ref": "param",
+                "decl": "2:22",
+                "pos": "3:11"
+              },
+              "type": "int",
+              "signature": "func(int, int) -> int",
+              "pos": "3:7"
+            },
+            "pos": "3:3"
+          }
+        ],
+        "pos": "2:45"
+      },
+      "param_types": [
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 0,
+          "pos": "2:17"
+        },
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 0,
+          "pos": "2:25"
+        }
+      ],
+      "returns_type": {
+        "node": "TypeName",
+        "base": "int",
+        "dims": 0,
+        "pos": "2:41"
+      },
+      "type": "func(int, int) -> int",
+      "pos": "2:1"
+    },
+    {
+      "node": "Function",
+      "name": "is_pos",
+      "params": [
+        "x"
+      ],
+      "returns": "b",
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "b",
+              "type": "bool",
+              "ref": "return",
+              "decl": "6:33",
+              "pos": "7:3"
+            },
+            "value": {
+              "node": "BinaryOp",
+              "op": ">",
+              "left": {
+                "node": "Ident",
+                "name": "x",
+                "type": "int",
+                "ref": "param",
+                "decl": "6:17",
+                "pos": "7:7"
+              },
+              "right": {
+                "node": "Int",
+                "value": 0,
+                "type": "int",
+                "pos": "7:11"
+              },
+              "type": "bool",
+              "signature": "func(int, int) -> bool",
+              "pos": "7:7"
+            },
+            "pos": "7:3"
+          }
+        ],
+        "pos": "6:41"
+      },
+      "param_types": [
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 0,
+          "pos": "6:20"
+        }
+      ],
+      "returns_type": {
+        "node": "TypeName",
+        "base": "bool",
+        "dims": 0,
+        "pos": "6:36"
+      },
+      "type": "func(int) -> bool",
+      "pos": "6:1"
+    },
+    {
+      "node": "Function",
+      "name": "use",
+      "params": [],
+      "returns": "r",
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "r",
+              "type": "int",
+              "ref": "return",
+              "decl": "10:24",
+              "pos": "11:3"
+            },
+            "value": {
+              "node": "Call",
+              "name": "add",
+              "args": [
+                {
+                  "node": "Int",
+                  "value": 1,
+                  "type": "int",
+                  "pos": "11:11"
+                },
+                {
+                  "node": "Call",
+                  "name": "add",
+                  "args": [
+                    {
+                      "node": "Int",
+                      "value": 2,
+                      "type": "int",
+                      "pos": "11:18"
+                    },
+                    {
+                      "node": "Int",
+                      "value": 3,
+                      "type": "int",
+                      "pos": "11:21"
+                    }
+                  ],
+                  "type": "int",
+                  "signature": "func(int, int) -> int",
+                  "callee": "function",
+                  "pos": "11:14"
+                }
+              ],
+              "type": "int",
+              "signature": "func(int, int) -> int",
+              "callee": "function",
+              "pos": "11:7"
+            },
+            "pos": "11:3"
+          },
+          {
+            "node": "If",
+            "cond": {
+              "node": "Call",
+              "name": "is_pos",
+              "args": [
+                {
+                  "node": "Ident",
+                  "name": "r",
+                  "type": "int",
+                  "ref": "return",
+                  "decl": "10:24",
+                  "pos": "12:14"
+                }
+              ],
+              "type": "bool",
+              "signature": "func(int) -> bool",
+              "callee": "function",
+              "pos": "12:7"
+            },
+            "then": {
+              "node": "Block",
+              "stmts": [
+                {
+                  "node": "Assign",
+                  "target": {
+                    "node": "Ident",
+                    "name": "r",
+                    "type": "int",
+                    "ref": "return",
+                    "decl": "10:24",
+                    "pos": "12:20"
+                  },
+                  "value": {
+                    "node": "Call",
+                    "name": "add",
+                    "args": [
+                      {
+                        "node": "Ident",
+                        "name": "r",
+                        "type": "int",
+                        "ref": "return",
+                        "decl": "10:24",
+                        "pos": "12:28"
+                      },
+                      {
+                        "node": "UnaryOp",
+                        "op": "-",
+                        "operand": {
+                          "node": "Int",
+                          "value": 1,
+                          "type": "int",
+                          "pos": "12:32"
+                        },
+                        "type": "int",
+                        "signature": "func(int) -> int",
+                        "pos": "12:31"
+                      }
+                    ],
+                    "type": "int",
+                    "signature": "func(int, int) -> int",
+                    "callee": "function",
+                    "pos": "12:24"
+                  },
+                  "pos": "12:20"
+                }
+              ],
+              "pos": "12:18"
+            },
+            "else": null,
+            "pos": "12:3"
+          }
+        ],
+        "pos": "10:31"
+      },
+      "param_types": [],
+      "returns_type": {
+        "node": "TypeName",
+        "base": "int",
+        "dims": 0,
+        "pos": "10:27"
+      },
+      "type": "func() -> int",
+      "pos": "10:1"
+    }
+  ],
+  "pos": "1:1"
+}

@@ -1,0 +1,10 @@
+// функция как значение, вызов переменной, присваивание функции
+function h(x: int) returns r: int { r = x; }
+
+function f(n: int) returns r: int {
+  r = h;
+  r = n(3);
+  h = 5;
+  r = str;
+  var v = h;
+}

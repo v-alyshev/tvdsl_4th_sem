@@ -1,0 +1,11 @@
+// синтаксические ошибки (в т.ч. нет аннотации типа) + ошибки типов в той же программе
+function f(x, y: int) returns r: int {
+  r = y + ;
+  r = "s";
+  var z: int = true;
+}
+
+function g(n: int) returns r {
+  r = n +;
+  r = n + "a";
+}
