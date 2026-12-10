@@ -1,0 +1,11 @@
+digraph "cfg_sum_to" {
+  node [shape=box, fontname="monospace"];
+  "sum_to_entry" [label="sum_to_entry:\l%t1 = const 0 : int\l%t2 = n@0 >= %t1\lassert %t2\l%t3 = const 0 : int\ls@1 = move %t3\l%t4 = const 0 : int\li@2 = move %t4\ljump sum_to_while_cond_1\l"];
+  "sum_to_entry" -> "sum_to_while_cond_1";
+  "sum_to_while_cond_1" [label="sum_to_while_cond_1:\l%t5 = i@2 <= n@0\lassert %t5\l%t6 = i@2 < n@0\lbranch %t6 ? sum_to_while_body_2 : sum_to_while_end_3\l"];
+  "sum_to_while_cond_1" -> "sum_to_while_body_2";
+  "sum_to_while_cond_1" -> "sum_to_while_end_3";
+  "sum_to_while_body_2" [label="sum_to_while_body_2:\l%t7 = const 1 : int\l%t8 = i@2 + %t7\li@2 = move %t8\l%t9 = s@1 + i@2\ls@1 = move %t9\ljump sum_to_while_cond_1\l"];
+  "sum_to_while_body_2" -> "sum_to_while_cond_1";
+  "sum_to_while_end_3" [label="sum_to_while_end_3:\l%t10 = const 0 : int\l%t11 = s@1 >= %t10\lassert %t11\lreturn s@1\l"];
+}

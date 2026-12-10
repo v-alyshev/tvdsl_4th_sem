@@ -1,0 +1,22 @@
+function sum_to(n@0:int) -> int:
+sum_to_entry:
+  %t2 = n@0 >= 0
+  assert %t2
+  s@1 = const 0 : int
+  i@2 = const 0 : int
+  jump sum_to_while_cond_1
+sum_to_while_cond_1:
+  %t5 = i@2 <= n@0
+  assert %t5
+  %t6 = i@2 < n@0
+  branch %t6 ? sum_to_while_body_2 : sum_to_while_end_3
+sum_to_while_body_2:
+  %t8 = i@2 + 1
+  i@2 = move %t8
+  %t9 = s@1 + i@2
+  s@1 = move %t9
+  jump sum_to_while_cond_1
+sum_to_while_end_3:
+  %t11 = s@1 >= 0
+  assert %t11
+  return s@1

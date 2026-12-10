@@ -1,0 +1,3 @@
+function f(x: int) returns r: int {
+  r = x[0];
+}

@@ -1,0 +1,20 @@
+(no diagnostics)
+0 error(s), 0 warning(s)
+
+=== annotated AST ===
+(program
+  (function overloads (params i:int s:string a:array<int> flag:bool) (returns r:bool)  ; func(int, string, array<int>, bool) -> bool
+    (block
+      (var sum:int (+ i:int i:int):int)
+      (var cat:string (+ s:string s:string):string)
+      (var lt1:bool (< i:int 3:int):bool)
+      (var lt2:bool (< s:string "zzz":string):bool)
+      (var eq1:bool [inferred] (== i:int sum:int):bool)
+      (var eq2:bool [inferred] (== s:string cat:string):bool)
+      (var eq3:bool [inferred] (== a:array<int> (array 1:int 2:int):array<int>):bool)
+      (var eq4:bool [inferred] (!= flag:bool lt1:bool):bool)
+      (var n1:int (call length a:array<int>):int)
+      (var n2:int (call length s:string):int)
+      (var t1:string (call str i:int):string)
+      (var t2:string (call str flag:bool):string)
+      (= r:bool (and (and (and (and (and (and lt2:bool eq1:bool):bool eq2:bool):bool eq3:bool):bool eq4:bool):bool (> (+ n1:int n2:int):int 0:int):bool):bool (!= (+ t1:string t2:string):string "":string):bool):bool))))

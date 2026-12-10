@@ -1,0 +1,15 @@
+{
+  "function": "arithmetic",
+  "input": [
+    7
+  ],
+  "before": 22,
+  "args_after_before": [
+    7
+  ],
+  "after": 22,
+  "args_after_after": [
+    7
+  ],
+  "equivalent": true
+}

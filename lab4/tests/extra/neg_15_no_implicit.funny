@@ -1,0 +1,8 @@
+// по умолчанию (как на слайдах) переменная объявляется только через var:
+// x = ... без var — это use of undeclared 'x'; старое поведение HW2 — флаг --implicit
+function f(n: int) returns r: int {
+  x = n + 1;
+  var y = n;
+  y = y + 1;
+  r = y + x;
+}

@@ -1,0 +1,23 @@
+function f(x@0:int) -> int:
+f_entry:
+  %t1 = const 2 : int
+  %t2 = const 3 : int
+  %t3 = %t1 * %t2
+  a@2 = move %t3
+  %t4 = const 1 : int
+  %t5 = a@2 * %t4
+  b@3 = move %t5
+  %t6 = x@0 + a@2
+  %t7 = %t6 + b@3
+  r@1 = move %t7
+  %t8 = const 0 : int
+  %t9 = x@0 > %t8
+  branch %t9 ? f_if_true_1 : f_if_false_2
+f_if_true_1:
+  jump f_if_end_3
+f_if_false_2:
+  %t10 = const 0 : int
+  r@1 = move %t10
+  jump f_if_end_3
+f_if_end_3:
+  return r@1

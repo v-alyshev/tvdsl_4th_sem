@@ -1,0 +1,9 @@
+error[E109]: missing type annotation for parameter 'x' at 2:12 (write x: int)
+error: expected expression but got ';' at 3:11
+error[E201]: cannot assign string to int at 4:3
+warning[W302]: local variable 'z' is never read at 5:7
+error[E201]: cannot assign bool to int at 5:16
+error[E109]: missing type annotation for return variable 'r' at 8:28 (write returns r: int)
+error: expected expression but got ';' at 9:10
+error[E203]: operator '+' requires int or string operands of the same type, got int and string at 10:7 (there is no implicit conversion to string: use str(...))
+7 error(s), 1 warning(s)

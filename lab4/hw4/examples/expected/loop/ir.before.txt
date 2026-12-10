@@ -1,0 +1,27 @@
+function sum_to(n@0:int) -> int:
+sum_to_entry:
+  %t1 = const 0 : int
+  %t2 = n@0 >= %t1
+  assert %t2
+  %t3 = const 0 : int
+  s@1 = move %t3
+  %t4 = const 0 : int
+  i@2 = move %t4
+  jump sum_to_while_cond_1
+sum_to_while_cond_1:
+  %t5 = i@2 <= n@0
+  assert %t5
+  %t6 = i@2 < n@0
+  branch %t6 ? sum_to_while_body_2 : sum_to_while_end_3
+sum_to_while_body_2:
+  %t7 = const 1 : int
+  %t8 = i@2 + %t7
+  i@2 = move %t8
+  %t9 = s@1 + i@2
+  s@1 = move %t9
+  jump sum_to_while_cond_1
+sum_to_while_end_3:
+  %t10 = const 0 : int
+  %t11 = s@1 >= %t10
+  assert %t11
+  return s@1

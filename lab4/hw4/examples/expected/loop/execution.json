@@ -1,0 +1,15 @@
+{
+  "function": "sum_to",
+  "input": [
+    12
+  ],
+  "before": 78,
+  "args_after_before": [
+    12
+  ],
+  "after": 78,
+  "args_after_after": [
+    12
+  ],
+  "equivalent": true
+}

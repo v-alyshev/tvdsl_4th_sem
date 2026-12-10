@@ -1,0 +1,7 @@
+// Вопрос 20 защиты: константная свёртка и распространение констант.
+function const_demo() returns r: int {
+    var a: int = 6;
+    var b: int = a + 1;
+    var c: int = 2 * 3;
+    r = b + c;
+}

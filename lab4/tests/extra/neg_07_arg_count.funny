@@ -1,0 +1,10 @@
+// неверное число аргументов: пользовательские и встроенные функции
+function add(a: int, b: int) returns r: int { r = a + b; }
+
+function f() returns r: int {
+  r = add(1);
+  r = add(1, 2, 3);
+  r = add();
+  var t: string = str(1, 2);
+  var s: string = str();
+}

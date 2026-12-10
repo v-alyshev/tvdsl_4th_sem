@@ -1,0 +1,5 @@
+temporary interference graph: 4 nodes, 0 edges, 1 colors
+  %t16:int -> color 0, neighbors: -
+  %t17:int -> color 0, neighbors: -
+  %t19:int -> color 0, neighbors: -
+  %t7:int -> color 0, neighbors: -

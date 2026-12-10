@@ -1,0 +1,46 @@
+{
+  "options": {
+    "const_prop": true,
+    "algebra": true,
+    "dce": true,
+    "cse": false
+  },
+  "functions": {
+    "before": {
+      "branch": {
+        "instructions": 16,
+        "temporaries": 9,
+        "basic_blocks": 4,
+        "cfg_edges": 4,
+        "interference_edges": 1,
+        "colors": 2
+      },
+      "short_circuit": {
+        "instructions": 13,
+        "temporaries": 7,
+        "basic_blocks": 4,
+        "cfg_edges": 4,
+        "interference_edges": 1,
+        "colors": 2
+      }
+    },
+    "after": {
+      "branch": {
+        "instructions": 9,
+        "temporaries": 3,
+        "basic_blocks": 4,
+        "cfg_edges": 4,
+        "interference_edges": 0,
+        "colors": 1
+      },
+      "short_circuit": {
+        "instructions": 10,
+        "temporaries": 4,
+        "basic_blocks": 4,
+        "cfg_edges": 4,
+        "interference_edges": 0,
+        "colors": 1
+      }
+    }
+  }
+}

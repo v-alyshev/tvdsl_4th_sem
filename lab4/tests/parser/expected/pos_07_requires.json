@@ -1,0 +1,55 @@
+{
+  "node": "Program",
+  "functions": [
+    {
+      "node": "Function",
+      "name": "f",
+      "params": [
+        "x"
+      ],
+      "returns": "r",
+      "requires": {
+        "node": "BinaryOp",
+        "op": ">",
+        "left": {
+          "node": "Ident",
+          "name": "x",
+          "pos": "1:34"
+        },
+        "right": {
+          "node": "Int",
+          "value": 0,
+          "pos": "1:38"
+        },
+        "pos": "1:34"
+      },
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "r",
+              "pos": "1:42"
+            },
+            "value": {
+              "node": "Ident",
+              "name": "x",
+              "pos": "1:46"
+            },
+            "pos": "1:42"
+          }
+        ],
+        "pos": "1:40"
+      },
+      "param_types": [
+        null
+      ],
+      "returns_type": null,
+      "pos": "1:1"
+    }
+  ],
+  "pos": "1:1"
+}

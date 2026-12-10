@@ -1,0 +1,8 @@
+error[E208]: cannot infer the type of 'x' at 3:7 (add a type annotation, e.g. var x: int)
+warning[W302]: local variable 'x' is never read at 3:7
+error[E208]: cannot infer the type of 'empty' at 4:7 (add a type annotation, e.g. var empty: array<int>)
+warning[W302]: local variable 'empty' is never read at 4:7
+error[E208]: cannot infer the type of 'y' at 5:7 (add a type annotation, e.g. var y: int)
+warning[W302]: local variable 'y' is never read at 5:7
+error[E208]: cannot infer the type of this expression at 6:10 (known so far: array<?T5>)
+4 error(s), 3 warning(s)

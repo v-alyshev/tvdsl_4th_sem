@@ -1,0 +1,11 @@
+error[E206]: array index must be int, got bool at 3:9
+error[E207]: cannot index int at 4:7 (only arrays can be indexed)
+error[E207]: cannot index string at 5:7 (only arrays can be indexed)
+error[E201]: cannot assign string to int at 6:3 (element of 'a' of type array<int>)
+error[E206]: array index must be int, got string at 7:5
+error[E207]: cannot index int at 8:3 (only arrays can be indexed)
+warning[W302]: local variable 'mix' is never read at 9:7
+error[E210]: array elements must have the same type: element 2 is string, expected int at 9:17
+warning[W302]: local variable 'nested' is never read at 10:7
+error[E210]: array elements must have the same type: element 2 is array<bool>, expected array<int> at 10:22
+8 error(s), 2 warning(s)

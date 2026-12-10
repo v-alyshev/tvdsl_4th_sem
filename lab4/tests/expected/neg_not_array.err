@@ -1,0 +1,1 @@
+error: cannot index int at 2:7 (only arrays can be indexed)

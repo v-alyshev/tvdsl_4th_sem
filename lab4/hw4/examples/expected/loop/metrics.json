@@ -1,0 +1,30 @@
+{
+  "options": {
+    "const_prop": true,
+    "algebra": true,
+    "dce": true,
+    "cse": false
+  },
+  "functions": {
+    "before": {
+      "sum_to": {
+        "instructions": 22,
+        "temporaries": 11,
+        "basic_blocks": 4,
+        "cfg_edges": 4,
+        "interference_edges": 0,
+        "colors": 1
+      }
+    },
+    "after": {
+      "sum_to": {
+        "instructions": 17,
+        "temporaries": 6,
+        "basic_blocks": 4,
+        "cfg_edges": 4,
+        "interference_edges": 0,
+        "colors": 1
+      }
+    }
+  }
+}

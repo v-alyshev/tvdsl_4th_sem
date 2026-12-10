@@ -1,0 +1,28 @@
+# Все команды выполнять из корня HW3_Semantic
+
+# Сгенерировать IR, CFG и граф конфликтов
+python3 -m hw4 hw4/examples/arithmetic.funny --opt=const,algebraic,dce --out hw4/out/arithmetic
+
+# Вывод до/после (терминал)
+cat hw4/out/arithmetic/ir.before.txt
+cat hw4/out/arithmetic/ir.after.txt
+cat hw4/out/arithmetic/metrics.json
+
+# Все оптимизации по умолчанию выключены
+python3 -m hw4 hw4/examples/arithmetic.funny --out hw4/out/no_opt
+
+# Изолировать и включить CSE
+python3 -m hw4 hw4/examples/arithmetic.funny --no-const-prop --no-algebra --no-dce --cse --out hw4/out/cse
+
+# Исполнить IR до/после на одном входе
+python3 -m hw4 hw4/examples/branch.funny --opt=const,algebraic,dce --run short_circuit --args '[0]' --verify --out hw4/out/branch
+python3 -m hw4 hw4/examples/loop.funny --opt=const,algebraic,dce --run sum_to --args '[10]' --verify --out hw4/out/loop
+python3 -m hw4 hw4/examples/calls_arrays.funny --opt=const,algebraic,dce --run use --args '[]' --verify --out hw4/out/arrays
+
+# Графы (требуется пакет Graphviz, не нужен для работы HW4)
+dot -Tpng hw4/out/loop/cfg.after.sum_to.dot -o hw4/out/loop/cfg.png
+dot -Tpng hw4/out/loop/interference.after.sum_to.dot -o hw4/out/loop/conflicts.png
+
+# Новые и старые тесты
+python3 -m unittest discover -s hw4/tests -v
+python3 run_tests.py
