@@ -1,0 +1,104 @@
+=== clamp ===
+P: lo <= hi
+Q: (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi)
+Вывод wp (снизу вверх по тексту программы):
+  Q = (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi)
+  [if]     if (x < lo) ...: ветки считаются для Q = (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi)
+    [присв.] wp(r = lo, (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi))  =  (x < lo or x > hi or lo == x) and (x <= hi or lo == hi)
+    [if]     if (x > hi) ...: ветки считаются для Q = (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi)
+      [присв.] wp(r = hi, (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi))  =  (x < lo or x > hi or hi == x) and (x >= lo or hi == lo)
+      [присв.] wp(r = x, (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi))  =  (x >= lo or x == lo) and (x <= hi or x == hi)
+    [if]     wp = (x > hi ==> (x < lo or x > hi or hi == x) and (x >= lo or hi == lo)) and (not (x > hi) ==> (x >= lo or x == lo) and (x <= hi or x == hi))
+  [if]     wp = (x < lo ==> (x < lo or x > hi or lo == x) and (x <= hi or lo == hi)) and (not (x < lo) ==> (x > hi ==> (x < lo or x > hi or hi == x) and (x >= lo or hi == lo)) and (not (x > hi) ==> (x >= lo or x == lo) and (x <= hi or x == hi)))
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    lo <= hi ==> (x < lo ==> (x < lo or x > hi or lo == x) and (x <= hi or lo == hi)) and (not (x < lo) ==> (x > hi ==> (x < lo or x > hi or hi == x) and (x >= lo or hi == lo)) and (not (x > hi) ==> (x >= lo or x == lo) and (x <= hi or x == hi)))
+    z3: ДОКАЗАНО; перебор (729 точек): верно
+
+=== sum_to ===
+P: n >= 0
+Q: 2 * s == n * (n + 1)
+Вывод wp (снизу вверх по тексту программы):
+  Q = 2 * s == n * (n + 1)
+  [while]  строка 38: инвариант I = 0 <= i and i <= n and 2 * s == i * (i + 1)
+    [присв.] wp(s = s + i, 0 <= i and i <= n and 2 * s == i * (i + 1))  =  0 <= i and i <= n and 2 * (s + i) == i * (i + 1)
+    [присв.] wp(i = i + 1, 0 <= i and i <= n and 2 * (s + i) == i * (i + 1))  =  0 <= i + 1 and i + 1 <= n and 2 * (s + (i + 1)) == (i + 1) * (i + 2)
+  [while]  wp(while, Q) = I = 0 <= i and i <= n and 2 * s == i * (i + 1)  (+ VC сохранения и выхода)
+  [присв.] wp(var i = 0, 0 <= i and i <= n and 2 * s == i * (i + 1))  =  0 <= n and 2 * s == 0
+  [присв.] wp(s = 0, 0 <= n and 2 * s == 0)  =  0 <= n
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    n >= 0 ==> 0 <= n
+    z3: ДОКАЗАНО; перебор (9 точек): верно
+VC2 [while@38: I сохраняется]  (I and c ==> wp(тело, I))
+    0 <= i and i <= n and 2 * s == i * (i + 1) and i < n ==> 0 <= i + 1 and i + 1 <= n and 2 * (s + (i + 1)) == (i + 1) * (i + 2)
+    z3: ДОКАЗАНО; перебор (729 точек): верно
+VC3 [while@38: I на выходе даёт Q]  (I and not c ==> Q)
+    0 <= i and i <= n and 2 * s == i * (i + 1) and not (i < n) ==> 2 * s == n * (n + 1)
+    z3: ДОКАЗАНО; перебор (729 точек): верно
+VC4 [while@38: вариант >= 0]  (I and c ==> V >= 0)
+    0 <= i and i <= n and 2 * s == i * (i + 1) and i < n ==> n - i >= 0
+    z3: ДОКАЗАНО; перебор (729 точек): верно
+VC5 [while@38: вариант убывает]  (I and c and V0 == V ==> wp(тело, V < V0))
+    0 <= i and i <= n and 2 * s == i * (i + 1) and i < n and V0 == n - i ==> n - (i + 1) < V0
+    z3: ДОКАЗАНО; перебор (6561 точек): верно
+
+=== min_arr ===
+P: length(a) > 0
+Q: (forall k: 0 <= k and k < length(a) ==> m <= a[k]) and (exists k: 0 <= k and k < length(a) and m == a[k])
+Вывод wp (снизу вверх по тексту программы):
+  Q = (forall k: 0 <= k and k < length(a) ==> m <= a[k]) and (exists k: 0 <= k and k < length(a) and m == a[k])
+  [while]  строка 58: инвариант I = 1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and (exists k: 0 <= k and k < i and m == a[k])
+    [присв.] wp(i = i + 1, 1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and (exists k: 0 <= k and k < i and m == a[k]))  =  1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> m <= a[k]) and (exists k: 0 <= k and k < i + 1 and m == a[k])
+    [if]     if (a[i] < m) ...: ветки считаются для Q = 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> m <= a[k]) and (exists k: 0 <= k and k < i + 1 and m == a[k])
+      [присв.] wp(m = a[i], 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> m <= a[k]) and (exists k: 0 <= k and k < i + 1 and m == a[k]))  =  0 <= i and i < length(a) and 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> a[i] <= a[k]) and (exists k: 0 <= k and k < i + 1 and a[i] == a[k])
+    [if]     wp = 0 <= i and i < length(a) and (a[i] < m ==> 0 <= i and i < length(a) and 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> a[i] <= a[k]) and (exists k: 0 <= k and k < i + 1 and a[i] == a[k])) and (not (a[i] < m) ==> 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> m <= a[k]) and (exists k: 0 <= k and k < i + 1 and m == a[k]))
+  [while]  wp(while, Q) = I = 1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and (exists k: 0 <= k and k < i and m == a[k])  (+ VC сохранения и выхода)
+  [присв.] wp(var i = 1, 1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and (exists k: 0 <= k and k < i and m == a[k]))  =  1 <= length(a) and (forall k: 0 <= k and k < 1 ==> m <= a[k]) and (exists k: 0 <= k and k < 1 and m == a[k])
+  [присв.] wp(m = a[0], 1 <= length(a) and (forall k: 0 <= k and k < 1 ==> m <= a[k]) and (exists k: 0 <= k and k < 1 and m == a[k]))  =  0 < length(a) and 1 <= length(a) and (forall k: 0 <= k and k < 1 ==> a[0] <= a[k]) and (exists k: 0 <= k and k < 1 and a[0] == a[k])
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    length(a) > 0 ==> 0 < length(a) and 1 <= length(a) and (forall k: 0 <= k and k < 1 ==> a[0] <= a[k]) and (exists k: 0 <= k and k < 1 and a[0] == a[k])
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+VC2 [while@58: I сохраняется]  (I and c ==> wp(тело, I))
+    1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and (exists k: 0 <= k and k < i and m == a[k]) and i < length(a) ==> 0 <= i and i < length(a) and (a[i] < m ==> 0 <= i and i < length(a) and 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> a[i] <= a[k]) and (exists k: 0 <= k and k < i + 1 and a[i] == a[k])) and (not (a[i] < m) ==> 1 <= i + 1 and i + 1 <= length(a) and (forall k: 0 <= k and k < i + 1 ==> m <= a[k]) and (exists k: 0 <= k and k < i + 1 and m == a[k]))
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+VC3 [while@58: I на выходе даёт Q]  (I and not c ==> Q)
+    1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and (exists k: 0 <= k and k < i and m == a[k]) and not (i < length(a)) ==> (forall k: 0 <= k and k < length(a) ==> m <= a[k]) and (exists k: 0 <= k and k < length(a) and m == a[k])
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+VC4 [while@58: вариант >= 0]  (I and c ==> V >= 0)
+    1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and (exists k: 0 <= k and k < i and m == a[k]) and i < length(a) ==> length(a) - i >= 0
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+VC5 [while@58: вариант убывает]  (I and c and V0 == V ==> wp(тело, V < V0))
+    1 <= i and i <= length(a) and (forall k: 0 <= k and k < i ==> m <= a[k]) and (exists k: 0 <= k and k < i and m == a[k]) and i < length(a) and V0 == length(a) - i ==> 0 <= i and i < length(a) and (a[i] < m ==> 0 <= i and i < length(a) and length(a) - (i + 1) < V0) and (not (a[i] < m) ==> length(a) - (i + 1) < V0)
+    z3: ДОКАЗАНО; перебор (50000 точек): верно
+
+=== mul ===
+P: b >= 0
+Q: r == a * b
+Вывод wp (снизу вверх по тексту программы):
+  Q = r == a * b
+  [while]  строка 76: инвариант I = y >= 0 and r + x * y == a * b
+    [присв.] wp(y = y / 2, y >= 0 and r + x * y == a * b)  =  y / 2 >= 0 and r + x * (y / 2) == a * b
+    [присв.] wp(x = x * 2, y / 2 >= 0 and r + x * (y / 2) == a * b)  =  y / 2 >= 0 and r + x * 2 * (y / 2) == a * b
+    [if]     if (y - y / 2 * 2 == 1) ...: ветки считаются для Q = y / 2 >= 0 and r + x * 2 * (y / 2) == a * b
+      [присв.] wp(r = r + x, y / 2 >= 0 and r + x * 2 * (y / 2) == a * b)  =  y / 2 >= 0 and r + x + x * 2 * (y / 2) == a * b
+    [if]     wp = (y - y / 2 * 2 == 1 ==> y / 2 >= 0 and r + x + x * 2 * (y / 2) == a * b) and (not (y - y / 2 * 2 == 1) ==> y / 2 >= 0 and r + x * 2 * (y / 2) == a * b)
+  [while]  wp(while, Q) = I = y >= 0 and r + x * y == a * b  (+ VC сохранения и выхода)
+  [присв.] wp(var y = b, y >= 0 and r + x * y == a * b)  =  b >= 0 and r + x * b == a * b
+  [присв.] wp(var x = a, b >= 0 and r + x * b == a * b)  =  b >= 0 and r + a * b == a * b
+  [присв.] wp(r = 0, b >= 0 and r + a * b == a * b)  =  b >= 0
+VC1 [главное: P ==> wp(тело, Q)]  (P ==> wp(S, Q))
+    b >= 0 ==> b >= 0
+    z3: ДОКАЗАНО; перебор (9 точек): верно
+VC2 [while@76: I сохраняется]  (I and c ==> wp(тело, I))
+    y >= 0 and r + x * y == a * b and y > 0 ==> (y - y / 2 * 2 == 1 ==> y / 2 >= 0 and r + x + x * 2 * (y / 2) == a * b) and (not (y - y / 2 * 2 == 1) ==> y / 2 >= 0 and r + x * 2 * (y / 2) == a * b)
+    z3: ДОКАЗАНО; перебор (59049 точек): верно
+VC3 [while@76: I на выходе даёт Q]  (I and not c ==> Q)
+    y >= 0 and r + x * y == a * b and not (y > 0) ==> r == a * b
+    z3: ДОКАЗАНО; перебор (59049 точек): верно
+VC4 [while@76: вариант >= 0]  (I and c ==> V >= 0)
+    y >= 0 and r + x * y == a * b and y > 0 ==> y >= 0
+    z3: ДОКАЗАНО; перебор (59049 точек): верно
+VC5 [while@76: вариант убывает]  (I and c and V0 == V ==> wp(тело, V < V0))
+    y >= 0 and r + x * y == a * b and y > 0 and V0 == y ==> (y - y / 2 * 2 == 1 ==> y / 2 < V0) and (not (y - y / 2 * 2 == 1) ==> y / 2 < V0)
+    z3: ДОКАЗАНО; перебор (200000 точек): верно
+
+Итог: все VC выполнены

@@ -1,0 +1,10 @@
+{
+  "blocks": {
+    "arithmetic_entry": {
+      "in": [
+        "x@0"
+      ],
+      "out": []
+    }
+  }
+}

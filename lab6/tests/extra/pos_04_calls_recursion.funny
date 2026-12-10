@@ -1,0 +1,25 @@
+// вызовы: рекурсия, взаимная рекурсия, вызов функции до её определения, проверка сигнатур
+function fact(n: int) returns r: int
+  requires n >= 0
+{
+  if (n == 0) { r = 1; } else { r = n * fact(n - 1); }
+}
+
+function is_even(n: int) returns b: bool requires n >= 0 {
+  if (n == 0) { b = true; } else { b = is_odd(n - 1); }
+}
+
+function is_odd(n: int) returns b: bool requires n >= 0 {
+  if (n == 0) { b = false; } else { b = is_even(n - 1); }
+}
+
+function gcd(a: int, b: int) returns g: int
+  requires a > 0 and b > 0
+{
+  if (a == b) { g = a; }
+  else { if (a > b) { g = gcd(a - b, b); } else { g = gcd(a, b - a); } }
+}
+
+function main() returns out: string {
+  out = str(fact(5)) + " " + str(is_even(10)) + " " + str(gcd(12, 18));
+}

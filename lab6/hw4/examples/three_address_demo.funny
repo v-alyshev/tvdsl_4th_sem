@@ -1,0 +1,4 @@
+// Вопрос 7 защиты: показать преобразование r = x + a + b в трёхадресный IR.
+function demo(x: int, a: int, b: int) returns r: int {
+    r = x + a + b;
+}

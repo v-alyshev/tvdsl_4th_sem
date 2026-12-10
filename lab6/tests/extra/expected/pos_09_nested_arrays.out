@@ -1,0 +1,20 @@
+(no diagnostics)
+0 error(s), 0 warning(s)
+
+=== annotated AST ===
+(program
+  (function trace (params m:array<array<int>>) (returns t:int)  ; func(array<array<int>>) -> int
+    (requires (> (call length m:array<array<int>>):int 0:int):bool)
+    (block
+      (= t:int 0:int)
+      (var i:int [inferred] 0:int)
+      (while (< i:int (call length m:array<array<int>>):int):bool (invariant (>= i:int 0:int):bool)
+        (block
+          (= t:int (+ t:int (index (index m:array<array<int>> i:int):array<int> i:int):int):int)
+          (= i:int (+ i:int 1:int):int)))))
+  (function set_cell (params m:array<array<int>> i:int j:int v:int) (returns res:array<array<int>>)  ; func(array<array<int>>, int, int, int) -> array<array<int>>
+    (block
+      (var row:array<int> (index m:array<array<int>> i:int):array<int>)
+      (= (index row:array<int> j:int):int v:int)
+      (= res:array<array<int>> m:array<array<int>>)
+      (= (index res:array<array<int>> i:int):array<int> row:array<int>))))

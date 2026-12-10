@@ -1,0 +1,11 @@
+digraph "cfg_short_circuit" {
+  node [shape=box, fontname="monospace"];
+  "short_circuit_entry" [label="short_circuit_entry:\l%t1 = const 0 : int\l%t2 = x@0 == %t1\lbranch %t2 ? short_circuit_logic_short_2 : short_circuit_logic_rhs_1\l"];
+  "short_circuit_entry" -> "short_circuit_logic_rhs_1";
+  "short_circuit_entry" -> "short_circuit_logic_short_2";
+  "short_circuit_logic_rhs_1" [label="short_circuit_logic_rhs_1:\l%t4 = const 10 : int\l%t5 = %t4 / x@0\l%t6 = const 1 : int\l%t7 = %t5 > %t6\l%t3 = move %t7\ljump short_circuit_logic_end_3\l"];
+  "short_circuit_logic_rhs_1" -> "short_circuit_logic_end_3";
+  "short_circuit_logic_short_2" [label="short_circuit_logic_short_2:\l%t3 = const true : bool\ljump short_circuit_logic_end_3\l"];
+  "short_circuit_logic_short_2" -> "short_circuit_logic_end_3";
+  "short_circuit_logic_end_3" [label="short_circuit_logic_end_3:\lr@1 = move %t3\lreturn r@1\l"];
+}

@@ -1,0 +1,10 @@
+//аннотация необязательна, тип — из первого присваивания
+function infer(n: int, a: array<int>) returns r: bool {
+  var x = 1;                 // int
+  var big = n > x;           // bool
+  var elem = a[x];           // int
+  var copy = a;              // array<int>
+  var later;                 // тип пока неизвестен...
+  later = elem + x;          // ...выводится из первого присваивания: int
+  r = big and later > 0 and copy == a;
+}

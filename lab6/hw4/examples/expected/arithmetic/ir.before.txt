@@ -1,0 +1,26 @@
+function arithmetic(x@0:int) -> int:
+arithmetic_entry:
+  %t1 = const 7 : int
+  %t2 = const 3 : int
+  %t3 = %t1 + %t2
+  %t4 = const 2 : int
+  %t5 = %t3 * %t4
+  unused@2 = move %t5
+  %t6 = const 0 : int
+  %t7 = x@0 + %t6
+  y@3 = move %t7
+  %t8 = const 2 : int
+  %t9 = const 3 : int
+  %t10 = %t8 + %t9
+  %t11 = const 4 : int
+  %t12 = const 1 : int
+  %t13 = %t11 - %t12
+  %t14 = %t10 * %t13
+  z@4 = move %t14
+  %t15 = const 1 : int
+  %t16 = y@3 * %t15
+  %t17 = %t16 + z@4
+  %t18 = const 0 : int
+  %t19 = %t17 + %t18
+  r@1 = move %t19
+  return r@1

@@ -1,0 +1,19 @@
+warning[W301]: local variable 't' shadows local variable 't' at 12:9 (declared at 3:7)
+0 error(s), 1 warning(s)
+
+=== annotated AST ===
+(program
+  (function scopes (params x:int) (returns r:int)  ; func(int) -> int
+    (block
+      (var t:int [inferred] (+ x:int 1:int):int)
+      (if (> t:int 0:int):bool
+        (block
+          (var tmp:int [inferred] (* t:int 2:int):int)
+          (= r:int tmp:int))
+        (block
+          (var tmp:string [inferred] "negative":string)
+          (= r:int (call length tmp:string):int)))
+      (block
+        (var t:bool (> r:int 0:int):bool)
+        (assert (or t:bool (not t:bool):bool):bool))
+      (= r:int (+ r:int t:int):int))))

@@ -1,0 +1,8 @@
+error[E205]: argument 1 of 'g': expected int, got string at 5:9 (parameter 'a' declared at 2:12)
+error[E205]: argument 2 of 'g': expected string, got int at 5:14 (parameter 's' declared at 2:20)
+error[E205]: argument 3 of 'g': expected array<bool>, got array<int> at 6:17 (parameter 'xs' declared at 2:31)
+error[E205]: argument 1 of 'length': expected array or string, got int at 7:14 (length(array<T>) -> int, length(string) -> int)
+warning[W302]: local variable 't' is never read at 8:7
+error[E205]: argument 1 of 'str': expected int or bool, got string at 8:23 (str(int) -> string, str(bool) -> string)
+error[E205]: argument 1 of 'g': expected int, got bool at 9:29 (parameter 'a' declared at 2:12)
+6 error(s), 1 warning(s)

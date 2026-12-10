@@ -1,0 +1,257 @@
+{
+  "node": "Program",
+  "functions": [
+    {
+      "node": "Function",
+      "name": "infer",
+      "params": [
+        "n",
+        "a"
+      ],
+      "returns": "r",
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "VarDecl",
+            "name": "x",
+            "type_": null,
+            "init": {
+              "node": "Int",
+              "value": 1,
+              "type": "int",
+              "pos": "3:11"
+            },
+            "type": "int",
+            "inferred": true,
+            "pos": "3:7"
+          },
+          {
+            "node": "VarDecl",
+            "name": "big",
+            "type_": null,
+            "init": {
+              "node": "BinaryOp",
+              "op": ">",
+              "left": {
+                "node": "Ident",
+                "name": "n",
+                "type": "int",
+                "ref": "param",
+                "decl": "2:16",
+                "pos": "4:13"
+              },
+              "right": {
+                "node": "Ident",
+                "name": "x",
+                "type": "int",
+                "ref": "local",
+                "decl": "3:7",
+                "pos": "4:17"
+              },
+              "type": "bool",
+              "signature": "func(int, int) -> bool",
+              "pos": "4:13"
+            },
+            "type": "bool",
+            "inferred": true,
+            "pos": "4:7"
+          },
+          {
+            "node": "VarDecl",
+            "name": "elem",
+            "type_": null,
+            "init": {
+              "node": "ArrayIndex",
+              "base": {
+                "node": "Ident",
+                "name": "a",
+                "type": "array<int>",
+                "ref": "param",
+                "decl": "2:24",
+                "pos": "5:14"
+              },
+              "index": {
+                "node": "Ident",
+                "name": "x",
+                "type": "int",
+                "ref": "local",
+                "decl": "3:7",
+                "pos": "5:16"
+              },
+              "type": "int",
+              "pos": "5:14"
+            },
+            "type": "int",
+            "inferred": true,
+            "pos": "5:7"
+          },
+          {
+            "node": "VarDecl",
+            "name": "copy",
+            "type_": null,
+            "init": {
+              "node": "Ident",
+              "name": "a",
+              "type": "array<int>",
+              "ref": "param",
+              "decl": "2:24",
+              "pos": "6:14"
+            },
+            "type": "array<int>",
+            "inferred": true,
+            "pos": "6:7"
+          },
+          {
+            "node": "VarDecl",
+            "name": "later",
+            "type_": null,
+            "init": null,
+            "type": "int",
+            "inferred": true,
+            "pos": "7:7"
+          },
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "later",
+              "type": "int",
+              "ref": "local",
+              "decl": "7:7",
+              "pos": "8:3"
+            },
+            "value": {
+              "node": "BinaryOp",
+              "op": "+",
+              "left": {
+                "node": "Ident",
+                "name": "elem",
+                "type": "int",
+                "ref": "local",
+                "decl": "5:7",
+                "pos": "8:11"
+              },
+              "right": {
+                "node": "Ident",
+                "name": "x",
+                "type": "int",
+                "ref": "local",
+                "decl": "3:7",
+                "pos": "8:18"
+              },
+              "type": "int",
+              "signature": "func(int, int) -> int",
+              "pos": "8:11"
+            },
+            "pos": "8:3"
+          },
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "r",
+              "type": "bool",
+              "ref": "return",
+              "decl": "2:47",
+              "pos": "9:3"
+            },
+            "value": {
+              "node": "BinaryOp",
+              "op": "and",
+              "left": {
+                "node": "BinaryOp",
+                "op": "and",
+                "left": {
+                  "node": "Ident",
+                  "name": "big",
+                  "type": "bool",
+                  "ref": "local",
+                  "decl": "4:7",
+                  "pos": "9:7"
+                },
+                "right": {
+                  "node": "BinaryOp",
+                  "op": ">",
+                  "left": {
+                    "node": "Ident",
+                    "name": "later",
+                    "type": "int",
+                    "ref": "local",
+                    "decl": "7:7",
+                    "pos": "9:15"
+                  },
+                  "right": {
+                    "node": "Int",
+                    "value": 0,
+                    "type": "int",
+                    "pos": "9:23"
+                  },
+                  "type": "bool",
+                  "signature": "func(int, int) -> bool",
+                  "pos": "9:15"
+                },
+                "type": "bool",
+                "signature": "func(bool, bool) -> bool",
+                "pos": "9:7"
+              },
+              "right": {
+                "node": "BinaryOp",
+                "op": "==",
+                "left": {
+                  "node": "Ident",
+                  "name": "copy",
+                  "type": "array<int>",
+                  "ref": "local",
+                  "decl": "6:7",
+                  "pos": "9:29"
+                },
+                "right": {
+                  "node": "Ident",
+                  "name": "a",
+                  "type": "array<int>",
+                  "ref": "param",
+                  "decl": "2:24",
+                  "pos": "9:37"
+                },
+                "type": "bool",
+                "signature": "func(array<int>, array<int>) -> bool",
+                "pos": "9:29"
+              },
+              "type": "bool",
+              "signature": "func(bool, bool) -> bool",
+              "pos": "9:7"
+            },
+            "pos": "9:3"
+          }
+        ],
+        "pos": "2:55"
+      },
+      "param_types": [
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 0,
+          "pos": "2:19"
+        },
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 1,
+          "pos": "2:27"
+        }
+      ],
+      "returns_type": {
+        "node": "TypeName",
+        "base": "bool",
+        "dims": 0,
+        "pos": "2:50"
+      },
+      "type": "func(int, array<int>) -> bool",
+      "pos": "2:1"
+    }
+  ],
+  "pos": "1:1"
+}

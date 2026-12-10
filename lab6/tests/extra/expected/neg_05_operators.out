@@ -1,0 +1,11 @@
+error[E203]: operator '+' requires int or string operands of the same type, got int and bool at 3:7
+error[E203]: operator '-' requires int, got int and string at 4:7
+error[E203]: operator '+' requires int or string operands of the same type, got string and int at 5:14 (there is no implicit conversion to string: use str(...))
+error[E203]: operator 'not' requires bool, got int at 6:7
+error[E203]: operator '-' requires int, got string at 7:7
+error[E203]: operator 'and' requires bool, got bool and int at 8:7
+error[E203]: operator '<' requires int or string operands of the same type, got string and int at 9:7
+error[E203]: operator '==' requires operands of the same type, got int and string at 10:7
+error[E203]: operator '<' requires int or string operands of the same type, got array<int> and array<int> at 11:7
+error[E203]: operator '*' requires int, got int and bool at 12:7
+10 error(s), 0 warning(s)

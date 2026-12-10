@@ -1,0 +1,30 @@
+function branch(x@0:int) -> int:
+branch_entry:
+  %t3 = x@0 > 0
+  branch %t3 ? branch_if_true_1 : branch_if_false_2
+branch_if_true_1:
+  %t5 = move x@0
+  r@1 = move %t5
+  jump branch_if_end_3
+branch_if_false_2:
+  %t9 = 0 - x@0
+  r@1 = move %t9
+  jump branch_if_end_3
+branch_if_end_3:
+  return r@1
+
+function short_circuit(x@0:int) -> bool:
+short_circuit_entry:
+  %t2 = x@0 == 0
+  branch %t2 ? short_circuit_logic_short_2 : short_circuit_logic_rhs_1
+short_circuit_logic_rhs_1:
+  %t5 = 10 / x@0
+  %t7 = %t5 > 1
+  %t3 = move %t7
+  jump short_circuit_logic_end_3
+short_circuit_logic_short_2:
+  %t3 = const true : bool
+  jump short_circuit_logic_end_3
+short_circuit_logic_end_3:
+  r@1 = move %t3
+  return r@1

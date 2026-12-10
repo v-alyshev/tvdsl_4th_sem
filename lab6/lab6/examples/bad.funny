@@ -1,0 +1,95 @@
+// Отрицательные примеры: генератор VC должен найти ошибку и выдать контрпример.
+
+// A. Ошибка в программе: при x > hi вернули lo вместо hi.
+function clamp_bug(x: int, lo: int, hi: int) returns r: int
+  requires lo <= hi
+  ensures (x < lo or x > hi or r == x) and (x >= lo or r == lo) and (x <= hi or r == hi)
+{
+  if (x < lo) {
+    r = lo;
+  } else {
+    if (x > hi) {
+      r = lo;
+    } else {
+      r = x;
+    }
+  }
+}
+
+// ЗАЩИТА_HW6_В14_СЛАБЫЙ: Инвариант верен на прогонах, но не индуктивен (нет i <= n).
+// B. Слабый инвариант: нет i <= n. На выходе из цикла известно только i >= n,
+//    и постусловие 2*s == n*(n+1) не следует.
+function sum_weak(n: int) returns s: int
+  requires n >= 0
+  ensures 2 * s == n * (n + 1)
+{
+  s = 0;
+  var i: int = 0;
+  while (i < n) invariant 0 <= i and 2 * s == i * (i + 1) {   // decreases: n - i
+    i = i + 1;
+    s = s + i;
+  }
+}
+
+// C. Деление с остатком вычитанием; в инварианте нет b > 0. Частичная корректность доказывается,
+//    а убывание варианта r - нет: внутри цикла про b ничего не известно.
+function div_noterm(a: int, b: int) returns q: int
+  requires a >= 0 and b > 0
+  ensures q * b <= a and a < (q + 1) * b
+{
+  q = 0;
+  var r: int = a;
+  while (r >= b) invariant a == q * b + r and r >= 0 {   // decreases: r
+    r = r - b;
+    q = q + 1;
+  }
+}
+
+// ЗАЩИТА_HW6_В16_БАГ: Без достижимости VC выхода ловит m меньше всех элементов.
+// D. Инвариант без второй половины (достижимости). Программа верна, но из
+//    «m не больше первых i элементов» не следует, что m - один из элементов:
+//    VC выхода опровергается (например, m меньше всех элементов).
+//@ ensures forall k: 0 <= k and k < length(a) ==> m <= a[k]
+//@ ensures exists k: 0 <= k and k < length(a) and m == a[k]
+function min_half(a: array<int>) returns m: int
+  requires length(a) > 0
+{
+  m = a[0];
+  var i: int = 1;
+  //@ invariant forall k: 0 <= k and k < i ==> m <= a[k]
+  while (i < length(a)) invariant 1 <= i and i <= length(a) {   // decreases: length(a) - i
+    if (a[i] < m) {
+      m = a[i];
+    }
+    i = i + 1;
+  }
+}
+
+// ЗАЩИТА_HW6_В15_ЛОВУШКА: Без убывания варианта тройка верна только «вакуумно».
+// E. Ловушка со слайда «Вариант (ранг)»: тело не меняет i. Инвариант сохраняется,
+//    на выходе даёт Q, но при n > 0 цикл не завершается. Тройка {P} S {Q} верна «вакуумно»;
+//    ловит только VC «вариант убывает».
+function trap(n: int) returns i: int
+  requires n >= 0
+  ensures i == n
+{
+  i = 0;
+  while (i < n) invariant 0 <= i and i <= n {   // decreases: n - i
+    i = i;
+  }
+}
+
+// ЗАЩИТА_HW6_В14: Тривиальный инвариант true: инициализация, сохранение и вариант проходят,
+//                 а полезность true and not (i < n) ==> Q - нет.
+// F. Инвариант true. Ничего не утверждает о s, поэтому из него не получить постусловие.
+function sum_true(n: int) returns s: int
+  requires n >= 0
+  ensures 2 * s == n * (n + 1)
+{
+  s = 0;
+  var i: int = 0;
+  while (i < n) invariant true {   // decreases: n - i
+    i = i + 1;
+    s = s + i;
+  }
+}

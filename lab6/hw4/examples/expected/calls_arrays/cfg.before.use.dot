@@ -1,0 +1,4 @@
+digraph "cfg_use" {
+  node [shape=box, fontname="monospace"];
+  "use_entry" [label="use_entry:\l%t1 = const 1 : int\l%t2 = const 2 : int\l%t3 = const 3 : int\l%t4 = array_new [%t1, %t2, %t3] : array<int>\la@1 = move %t4\lb@2 = move a@1\l%t5 = call increment(a@1) [func(array<int>) -> int]\lx@3 = move %t5\l%t6 = const 0 : int\l%t7 = array_get b@2[%t6]\l%t8 = x@3 + %t7\l%t9 = call builtin:length(a@1) [func(array<int>) -> int]\l%t10 = %t8 + %t9\l%t11 = call builtin:str(x@3) [func(int) -> string]\l%t12 = call builtin:length(%t11) [func(string) -> int]\l%t13 = %t10 + %t12\lr@0 = move %t13\lreturn r@0\l"];
+}
