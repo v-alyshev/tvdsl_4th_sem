@@ -1,0 +1,16 @@
+// перегрузки операторов и встроенных функций; приведения только явные (str)
+function overloads(i: int, s: string, a: int[], flag: bool) returns r: bool {
+  var sum: int = i + i;                 // + : int × int → int
+  var cat: string = s + s;              // + : string × string → string
+  var lt1: bool = i < 3;                // < : int
+  var lt2: bool = s < "zzz";            // < : string
+  var eq1 = i == sum;                   // == : T × T → bool для любого T
+  var eq2 = s == cat;
+  var eq3 = a == [1, 2];                // массивы тоже сравниваются
+  var eq4 = flag != lt1;
+  var n1: int = length(a);              // length(T[])
+  var n2: int = length(s);              // length(string)
+  var t1: string = str(i);              // str(int)
+  var t2: string = str(flag);           // str(bool)
+  r = lt2 and eq1 and eq2 and eq3 and eq4 and n1 + n2 > 0 and t1 + t2 != "";
+}

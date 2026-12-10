@@ -1,0 +1,28 @@
+B6 READ  -> tmp=16
+B6 WRITE IN=0 -> 16
+B5 READ  -> tmp=1
+B3 READ  -> tmp=6
+B2 READ  -> tmp=0
+B3 WRITE IN=0 -> 6
+B4 READ  -> tmp=23
+B1 READ  -> tmp=25
+B1 WRITE IN=0 -> 25
+B5 WRITE IN=0 -> 1
+B3 READ  -> tmp=7
+B4 WRITE IN=0 -> 23
+B3 WRITE IN=6 -> 7
+B4 READ  -> tmp=23
+B2 WRITE IN=0 -> 0
+B0 READ  -> tmp=8
+B0 WRITE IN=0 -> 8
+B4 WRITE IN=23 -> 23
+spin: trail ends after 62 steps
+<<<<<START OF CYCLE>>>>> ни один процесс не может сделать шаг: конечное состояние повторяется вечно
+Итоговые значения IN:
+  IN[0] = 8
+  IN[1] = 25
+  IN[2] = 0
+  IN[3] = 7
+  IN[4] = 23
+  IN[5] = 1
+  IN[6] = 16

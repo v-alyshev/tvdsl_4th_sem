@@ -1,0 +1,10 @@
+// переменная из закрывшегося блока
+function f(n: int) returns r: int {
+  if (n > 0) {
+    var pos = n;
+    var tmp = pos * 2;
+  }
+  r = pos + tmp;
+  while (n > 0) { var k = 1; }
+  r = k;
+}

@@ -1,0 +1,5 @@
+// 1. базовые int, арифметика, приоритеты
+function calc(a: int, b: int) returns r: int {
+  var c: int = a * 2 + b / 3 - 1;
+  r = (c + a) * -b;
+}

@@ -1,0 +1,14 @@
+function f(x@0:int) -> int:
+f_entry:
+  %t6 = x@0 + 6
+  %t7 = %t6 + 6
+  r@1 = move %t7
+  %t9 = x@0 > 0
+  branch %t9 ? f_if_true_1 : f_if_false_2
+f_if_true_1:
+  jump f_if_end_3
+f_if_false_2:
+  r@1 = const 0 : int
+  jump f_if_end_3
+f_if_end_3:
+  return r@1

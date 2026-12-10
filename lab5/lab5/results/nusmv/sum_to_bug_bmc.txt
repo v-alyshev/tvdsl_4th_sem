@@ -1,0 +1,471 @@
+*** This is NuSMV 2.7.1 (compiled on Mon Sep 29 15:48:16 2025)
+*** Enabled addons are: compass
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@list.fbk.eu>.
+*** Please report bugs to <Please report bugs to <nusmv-users@fbk.eu>>
+
+*** Copyright (c) 2010-2025, Fondazione Bruno Kessler
+
+*** This version of NuSMV is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of NuSMV is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+-- no counterexample found with bound 0
+-- no counterexample found with bound 1
+-- no counterexample found with bound 2
+-- no counterexample found with bound 3
+-- no counterexample found with bound 4
+-- no counterexample found with bound 5
+-- no counterexample found with bound 6
+-- no counterexample found with bound 7
+-- no counterexample found with bound 8
+-- no counterexample found with bound 9
+-- no counterexample found with bound 10
+-- no counterexample found with bound 11
+-- no counterexample found with bound 12
+-- no counterexample found with bound 13
+-- no counterexample found with bound 14
+-- no counterexample found with bound 15
+-- no counterexample found with bound 16
+-- no counterexample found with bound 17
+-- no counterexample found with bound 18
+-- no counterexample found with bound 19
+-- no counterexample found with bound 20
+-- no counterexample found with bound 21
+-- no counterexample found with bound 22
+-- no counterexample found with bound 23
+-- no counterexample found with bound 24
+-- no counterexample found with bound 25
+-- no counterexample found with bound 0
+-- no counterexample found with bound 1
+-- no counterexample found with bound 2
+-- no counterexample found with bound 3
+-- no counterexample found with bound 4
+-- no counterexample found with bound 5
+-- no counterexample found with bound 6
+-- no counterexample found with bound 7
+-- no counterexample found with bound 8
+-- no counterexample found with bound 9
+-- no counterexample found with bound 10
+-- no counterexample found with bound 11
+-- no counterexample found with bound 12
+-- no counterexample found with bound 13
+-- no counterexample found with bound 14
+-- no counterexample found with bound 15
+-- no counterexample found with bound 16
+-- no counterexample found with bound 17
+-- no counterexample found with bound 18
+-- no counterexample found with bound 19
+-- no counterexample found with bound 20
+-- no counterexample found with bound 21
+-- no counterexample found with bound 22
+-- no counterexample found with bound 23
+-- no counterexample found with bound 24
+-- no counterexample found with bound 25
+-- no counterexample found with bound 0
+-- no counterexample found with bound 1
+-- no counterexample found with bound 2
+-- no counterexample found with bound 3
+-- no counterexample found with bound 4
+-- no counterexample found with bound 5
+-- no counterexample found with bound 6
+-- no counterexample found with bound 7
+-- no counterexample found with bound 8
+-- no counterexample found with bound 9
+-- specification  G (done -> exact)    is false
+-- as demonstrated by the following execution sequence
+Trace Description: BMC Counterexample 
+Trace Type: Counterexample 
+  -> State: 1.1 <-
+    sel = 3
+    shrunk = FALSE
+    in0_0 = FALSE
+    in0_1 = FALSE
+    in0_2 = FALSE
+    dirty0 = TRUE
+    busy0 = FALSE
+    tmp0_0 = FALSE
+    tmp0_1 = FALSE
+    tmp0_2 = FALSE
+    in1_0 = FALSE
+    in1_1 = FALSE
+    in1_2 = FALSE
+    dirty1 = TRUE
+    busy1 = FALSE
+    tmp1_0 = FALSE
+    tmp1_1 = FALSE
+    tmp1_2 = FALSE
+    in2_0 = FALSE
+    in2_1 = FALSE
+    in2_2 = FALSE
+    dirty2 = TRUE
+    busy2 = FALSE
+    tmp2_0 = FALSE
+    tmp2_1 = FALSE
+    tmp2_2 = FALSE
+    in3_0 = FALSE
+    in3_1 = FALSE
+    in3_2 = FALSE
+    dirty3 = TRUE
+    busy3 = FALSE
+    tmp3_0 = FALSE
+    tmp3_1 = FALSE
+    tmp3_2 = FALSE
+    consistent = FALSE
+    changed3 = FALSE
+    read3 = TRUE
+    write3 = FALSE
+    changed2 = FALSE
+    read2 = FALSE
+    write2 = FALSE
+    changed1 = FALSE
+    read1 = FALSE
+    write1 = FALSE
+    changed0 = FALSE
+    read0 = FALSE
+    write0 = FALSE
+    done = FALSE
+    exact = FALSE
+    over = FALSE
+    eq3 = FALSE
+    f3_2 = TRUE
+    f3_1 = FALSE
+    f3_0 = FALSE
+    eq2 = FALSE
+    f2_2 = TRUE
+    f2_1 = FALSE
+    f2_0 = TRUE
+    eq1 = FALSE
+    f1_2 = FALSE
+    f1_1 = TRUE
+    f1_0 = TRUE
+    eq0 = FALSE
+    f0_2 = FALSE
+    f0_1 = TRUE
+    f0_0 = FALSE
+  -> State: 1.2 <-
+    busy3 = TRUE
+    tmp3_2 = TRUE
+    changed3 = TRUE
+    read3 = FALSE
+    write3 = TRUE
+  -> State: 1.3 <-
+    sel = 2
+    in3_2 = TRUE
+    dirty3 = FALSE
+    busy3 = FALSE
+    tmp3_2 = FALSE
+    write3 = FALSE
+    read2 = TRUE
+    eq3 = TRUE
+    f1_2 = TRUE
+  -> State: 1.4 <-
+    sel = 1
+    busy2 = TRUE
+    tmp2_0 = TRUE
+    tmp2_2 = TRUE
+    changed2 = TRUE
+    read2 = FALSE
+    read1 = TRUE
+  -> State: 1.5 <-
+    busy1 = TRUE
+    tmp1_0 = TRUE
+    tmp1_1 = TRUE
+    tmp1_2 = TRUE
+    changed1 = TRUE
+    read1 = FALSE
+    write1 = TRUE
+  -> State: 1.6 <-
+    sel = 0
+    in1_0 = TRUE
+    in1_1 = TRUE
+    in1_2 = TRUE
+    dirty1 = FALSE
+    busy1 = FALSE
+    tmp1_0 = FALSE
+    tmp1_1 = FALSE
+    tmp1_2 = FALSE
+    write1 = FALSE
+    read0 = TRUE
+    f2_1 = TRUE
+    eq1 = TRUE
+  -> State: 1.7 <-
+    busy0 = TRUE
+    tmp0_1 = TRUE
+    changed0 = TRUE
+    read0 = FALSE
+    write0 = TRUE
+  -> State: 1.8 <-
+    sel = 2
+    in0_1 = TRUE
+    dirty0 = FALSE
+    busy0 = FALSE
+    tmp0_1 = FALSE
+    write2 = TRUE
+    write0 = FALSE
+    eq0 = TRUE
+  -> State: 1.9 <-
+    sel = 1
+    dirty1 = TRUE
+    in2_0 = TRUE
+    in2_2 = TRUE
+    dirty2 = FALSE
+    busy2 = FALSE
+    tmp2_0 = FALSE
+    tmp2_2 = FALSE
+    write2 = FALSE
+    read1 = TRUE
+  -> State: 1.10 <-
+    busy1 = TRUE
+    tmp1_0 = TRUE
+    tmp1_1 = TRUE
+    tmp1_2 = TRUE
+    changed1 = FALSE
+    read1 = FALSE
+    write1 = TRUE
+  -> State: 1.11 <-
+    sel = 0
+    dirty1 = FALSE
+    busy1 = FALSE
+    tmp1_0 = FALSE
+    tmp1_1 = FALSE
+    tmp1_2 = FALSE
+    changed1 = TRUE
+    write1 = FALSE
+    done = TRUE
+-- no counterexample found with bound 0
+-- no counterexample found with bound 1
+-- no counterexample found with bound 2
+-- no counterexample found with bound 3
+-- no counterexample found with bound 4
+-- no counterexample found with bound 5
+-- no counterexample found with bound 6
+-- no counterexample found with bound 7
+-- no counterexample found with bound 8
+-- no counterexample found with bound 9
+-- no counterexample found with bound 10
+-- no counterexample found with bound 11
+-- no counterexample found with bound 12
+-- no counterexample found with bound 13
+-- no counterexample found with bound 14
+-- no counterexample found with bound 15
+-- no counterexample found with bound 16
+-- no counterexample found with bound 17
+-- no counterexample found with bound 18
+-- no counterexample found with bound 19
+-- no counterexample found with bound 20
+-- no counterexample found with bound 21
+-- no counterexample found with bound 22
+-- no counterexample found with bound 23
+-- no counterexample found with bound 24
+-- no counterexample found with bound 25
+-- no counterexample found with bound 0
+-- no counterexample found with bound 1
+-- no counterexample found with bound 2
+-- no counterexample found with bound 3
+-- no counterexample found with bound 4
+-- no counterexample found with bound 5
+-- no counterexample found with bound 6
+-- no counterexample found with bound 7
+-- no counterexample found with bound 8
+-- no counterexample found with bound 9
+-- no counterexample found with bound 10
+-- no counterexample found with bound 11
+-- no counterexample found with bound 12
+-- no counterexample found with bound 13
+-- no counterexample found with bound 14
+-- no counterexample found with bound 15
+-- no counterexample found with bound 16
+-- no counterexample found with bound 17
+-- no counterexample found with bound 18
+-- no counterexample found with bound 19
+-- no counterexample found with bound 20
+-- no counterexample found with bound 21
+-- no counterexample found with bound 22
+-- no counterexample found with bound 23
+-- no counterexample found with bound 24
+-- no counterexample found with bound 25
+-- no counterexample found with bound 0
+-- no counterexample found with bound 1
+-- no counterexample found with bound 2
+-- no counterexample found with bound 3
+-- no counterexample found with bound 4
+-- no counterexample found with bound 5
+-- no counterexample found with bound 6
+-- no counterexample found with bound 7
+-- no counterexample found with bound 8
+-- no counterexample found with bound 9
+-- no counterexample found with bound 10
+-- specification  G (!consistent ->  F consistent)    is false
+-- as demonstrated by the following execution sequence
+Trace Description: BMC Counterexample 
+Trace Type: Counterexample 
+  -> State: 2.1 <-
+    sel = 3
+    shrunk = FALSE
+    in0_0 = FALSE
+    in0_1 = FALSE
+    in0_2 = FALSE
+    dirty0 = TRUE
+    busy0 = FALSE
+    tmp0_0 = FALSE
+    tmp0_1 = FALSE
+    tmp0_2 = FALSE
+    in1_0 = FALSE
+    in1_1 = FALSE
+    in1_2 = FALSE
+    dirty1 = TRUE
+    busy1 = FALSE
+    tmp1_0 = FALSE
+    tmp1_1 = FALSE
+    tmp1_2 = FALSE
+    in2_0 = FALSE
+    in2_1 = FALSE
+    in2_2 = FALSE
+    dirty2 = TRUE
+    busy2 = FALSE
+    tmp2_0 = FALSE
+    tmp2_1 = FALSE
+    tmp2_2 = FALSE
+    in3_0 = FALSE
+    in3_1 = FALSE
+    in3_2 = FALSE
+    dirty3 = TRUE
+    busy3 = FALSE
+    tmp3_0 = FALSE
+    tmp3_1 = FALSE
+    tmp3_2 = FALSE
+    consistent = FALSE
+    changed3 = FALSE
+    read3 = TRUE
+    write3 = FALSE
+    changed2 = FALSE
+    read2 = FALSE
+    write2 = FALSE
+    changed1 = FALSE
+    read1 = FALSE
+    write1 = FALSE
+    changed0 = FALSE
+    read0 = FALSE
+    write0 = FALSE
+    done = FALSE
+    exact = FALSE
+    over = FALSE
+    eq3 = FALSE
+    f3_2 = TRUE
+    f3_1 = FALSE
+    f3_0 = FALSE
+    eq2 = FALSE
+    f2_2 = TRUE
+    f2_1 = FALSE
+    f2_0 = TRUE
+    eq1 = FALSE
+    f1_2 = FALSE
+    f1_1 = TRUE
+    f1_0 = TRUE
+    eq0 = FALSE
+    f0_2 = FALSE
+    f0_1 = TRUE
+    f0_0 = FALSE
+  -> State: 2.2 <-
+    sel = 2
+    busy3 = TRUE
+    tmp3_2 = TRUE
+    changed3 = TRUE
+    read3 = FALSE
+    read2 = TRUE
+  -> State: 2.3 <-
+    sel = 3
+    busy2 = TRUE
+    tmp2_0 = TRUE
+    tmp2_2 = TRUE
+    write3 = TRUE
+    changed2 = TRUE
+    read2 = FALSE
+  -> State: 2.4 <-
+    sel = 1
+    in3_2 = TRUE
+    dirty3 = FALSE
+    busy3 = FALSE
+    tmp3_2 = FALSE
+    write3 = FALSE
+    read1 = TRUE
+    eq3 = TRUE
+    f1_2 = TRUE
+  -> State: 2.5 <-
+    sel = 0
+    busy1 = TRUE
+    tmp1_0 = TRUE
+    tmp1_1 = TRUE
+    tmp1_2 = TRUE
+    changed1 = TRUE
+    read1 = FALSE
+    read0 = TRUE
+  -> State: 2.6 <-
+    sel = 1
+    busy0 = TRUE
+    tmp0_1 = TRUE
+    write1 = TRUE
+    changed0 = TRUE
+    read0 = FALSE
+  -> State: 2.7 <-
+    sel = 2
+    in1_0 = TRUE
+    in1_1 = TRUE
+    in1_2 = TRUE
+    dirty1 = FALSE
+    busy1 = FALSE
+    tmp1_0 = FALSE
+    tmp1_1 = FALSE
+    tmp1_2 = FALSE
+    write2 = TRUE
+    write1 = FALSE
+    f2_1 = TRUE
+    eq1 = TRUE
+  -> State: 2.8 <-
+    sel = 1
+    dirty1 = TRUE
+    in2_0 = TRUE
+    in2_2 = TRUE
+    dirty2 = FALSE
+    busy2 = FALSE
+    tmp2_0 = FALSE
+    tmp2_2 = FALSE
+    write2 = FALSE
+    read1 = TRUE
+  -> State: 2.9 <-
+    busy1 = TRUE
+    tmp1_0 = TRUE
+    tmp1_1 = TRUE
+    tmp1_2 = TRUE
+    changed1 = FALSE
+    read1 = FALSE
+    write1 = TRUE
+  -> State: 2.10 <-
+    sel = 0
+    dirty1 = FALSE
+    busy1 = FALSE
+    tmp1_0 = FALSE
+    tmp1_1 = FALSE
+    tmp1_2 = FALSE
+    changed1 = TRUE
+    write1 = FALSE
+    write0 = TRUE
+  -- Loop starts here
+  -> State: 2.11 <-
+    in0_1 = TRUE
+    dirty0 = FALSE
+    busy0 = FALSE
+    tmp0_1 = FALSE
+    write0 = FALSE
+    done = TRUE
+    eq0 = TRUE
+  -> State: 2.12 <-
+
+real	0m7,333s
+user	0m7,246s
+sys	0m0,072s

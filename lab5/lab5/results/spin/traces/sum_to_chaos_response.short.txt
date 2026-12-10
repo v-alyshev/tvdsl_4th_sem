@@ -1,0 +1,9 @@
+B0 recompute: IN=0 -> 2
+<<<<<START OF CYCLE>>>>>
+B0 recompute: IN=2 -> 2
+spin: trail ends after 8 steps
+Итоговые значения IN:
+  IN[0] = 2
+  IN[1] = 0
+  IN[2] = 0
+  IN[3] = 0

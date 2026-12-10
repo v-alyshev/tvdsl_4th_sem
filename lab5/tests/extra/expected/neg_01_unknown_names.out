@@ -1,0 +1,4 @@
+error[E101]: use of undeclared 'cout' at 3:7 (did you mean 'count'?)
+error[E101]: use of undeclared 'missing' at 4:11
+error[E104]: unknown function 'conut' at 5:7
+3 error(s), 0 warning(s)

@@ -1,0 +1,4 @@
+function f(n: int) returns r: int {
+  r = 0;
+  while (n) { r = r + 1; }
+}

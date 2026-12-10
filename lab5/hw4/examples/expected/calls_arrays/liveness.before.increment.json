@@ -1,0 +1,10 @@
+{
+  "blocks": {
+    "increment_entry": {
+      "in": [
+        "a@0"
+      ],
+      "out": []
+    }
+  }
+}

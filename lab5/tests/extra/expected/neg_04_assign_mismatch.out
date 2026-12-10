@@ -1,0 +1,12 @@
+warning[W302]: local variable 'x' is never read at 3:7
+error[E201]: cannot assign bool to int at 3:16
+warning[W302]: local variable 'y' is never read at 4:7
+error[E201]: cannot assign int to string at 4:19
+error[E201]: cannot assign string to int at 5:3
+error[E201]: cannot assign array<bool> to array<int> at 6:3
+error[E201]: cannot assign int to bool at 7:3
+warning[W302]: local variable 'z' is never read at 8:7
+error[E201]: cannot assign string to int at 9:3
+warning[W302]: local variable 'm' is never read at 10:7
+error[E201]: cannot assign array<int> to array<array<int>> at 10:20
+7 error(s), 4 warning(s)

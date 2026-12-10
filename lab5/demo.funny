@@ -1,0 +1,23 @@
+// Демо-программа для защиты HW3:  python3 main.py demo.funny --semantic --sexp
+function max(a: int, b: int) returns r: int
+  ensures r >= a and r >= b
+{
+  if (a > b) { r = a; } else { r = b; }
+}
+
+function sum(arr: array<int>, n: int) returns s: int
+  requires n >= 0 and n <= length(arr)
+{
+  s = 0;
+  var i = 0;                          // тип выводится: int
+  while (i < n) invariant i <= n {
+    s = s + arr[i];
+    i = i + 1;
+  }
+  arr[0] = max(s, 0);
+}
+
+function report(arr: array<int>) returns msg: string {
+  var total = sum(arr, length(arr));  // var без типа: int
+  msg = "sum = " + str(total);        // + для строк, str(int) -> string
+}

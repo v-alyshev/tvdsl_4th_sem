@@ -1,0 +1,43 @@
+ltl sound: [] (! ((((((IN[0]&253)!=0)) || (((IN[1]&248)!=0))) || (((IN[2]&248)!=0))) || (((IN[3]&251)!=0))))
+ltl monotone: [] (! (shrunk))
+ltl correct: [] ((! (((((IN[0]==(2|(IN[1]&250)))) && ((IN[1]==(3|((IN[2]|IN[3])&255))))) && ((IN[2]==(5|(IN[1]&250))))) && ((IN[3]==(4|(0&255)))))) || (((((IN[0]==2)) && ((IN[1]==7))) && ((IN[2]==7))) && ((IN[3]==4))))
+ltl stable: [] ((! (((((IN[0]==(2|(IN[1]&250)))) && ((IN[1]==(3|((IN[2]|IN[3])&255))))) && ((IN[2]==(5|(IN[1]&250))))) && ((IN[3]==(4|(0&255)))))) || ([] (((((IN[0]==(2|(IN[1]&250)))) && ((IN[1]==(3|((IN[2]|IN[3])&255))))) && ((IN[2]==(5|(IN[1]&250))))) && ((IN[3]==(4|(0&255)))))))
+ltl term: <> (((((IN[0]==(2|(IN[1]&250)))) && ((IN[1]==(3|((IN[2]|IN[3])&255))))) && ((IN[2]==(5|(IN[1]&250))))) && ((IN[3]==(4|(0&255)))))
+ltl response: [] ((! (! (((((IN[0]==(2|(IN[1]&250)))) && ((IN[1]==(3|((IN[2]|IN[3])&255))))) && ((IN[2]==(5|(IN[1]&250))))) && ((IN[3]==(4|(0&255))))))) || (<> (((((IN[0]==(2|(IN[1]&250)))) && ((IN[1]==(3|((IN[2]|IN[3])&255))))) && ((IN[2]==(5|(IN[1]&250))))) && ((IN[3]==(4|(0&255)))))))
+starting claim 9
+Never claim moves to line 52	[((!(!(!(((((IN[0]==(2|(IN[1]&250)))&&(IN[1]==(3|((IN[2]|IN[3])&255))))&&(IN[2]==(5|(IN[1]&250))))&&(IN[3]==(4|(0&255)))))))&&!(((((IN[0]==(2|(IN[1]&250)))&&(IN[1]==(3|((IN[2]|IN[3])&255))))&&(IN[2]==(5|(IN[1]&250))))&&(IN[3]==(4|(0&255)))))))]
+  2:	proc  0 (B0:1) model.pml:32 (state 1)	[tmp = (2|(IN[1]&250))]
+  3:	proc  0 (B0:1) model.pml:33 (state 4)	[else]
+          B0 recompute: IN=0 -> 2
+  4:	proc  0 (B0:1) model.pml:34 (state 7)	[printf('B0 recompute: IN=%d -> %d\\n',IN[0],tmp)]
+  4:	proc  0 (B0:1) model.pml:35 (state 8)	[IN[0] = tmp]
+		IN[0] = 2
+		IN[1] = 0
+		IN[2] = 0
+		IN[3] = 0
+  4:	proc  0 (B0:1) model.pml:35 (state 9)	[tmp = 0]
+		IN[0] = 2
+		IN[1] = 0
+		IN[2] = 0
+		IN[3] = 0
+  <<<<<START OF CYCLE>>>>>
+Never claim moves to line 57	[(!(((((IN[0]==(2|(IN[1]&250)))&&(IN[1]==(3|((IN[2]|IN[3])&255))))&&(IN[2]==(5|(IN[1]&250))))&&(IN[3]==(4|(0&255))))))]
+  6:	proc  0 (B0:1) model.pml:32 (state 1)	[tmp = (2|(IN[1]&250))]
+  7:	proc  0 (B0:1) model.pml:33 (state 4)	[else]
+          B0 recompute: IN=2 -> 2
+  8:	proc  0 (B0:1) model.pml:34 (state 7)	[printf('B0 recompute: IN=%d -> %d\\n',IN[0],tmp)]
+  8:	proc  0 (B0:1) model.pml:35 (state 8)	[IN[0] = tmp]
+  8:	proc  0 (B0:1) model.pml:35 (state 9)	[tmp = 0]
+spin: trail ends after 8 steps
+#processes: 4
+		IN[0] = 2
+		IN[1] = 0
+		IN[2] = 0
+		IN[3] = 0
+		shrunk = 0
+  8:	proc  3 (B3:1) model.pml:63 (state 11)
+  8:	proc  2 (B2:1) model.pml:52 (state 11)
+  8:	proc  1 (B1:1) model.pml:41 (state 11)
+  8:	proc  0 (B0:1) model.pml:30 (state 11)
+  8:	proc  - (response:1) _spin_nvr.tmp:56 (state 10)
+4 processes created

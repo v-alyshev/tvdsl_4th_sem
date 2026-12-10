@@ -1,0 +1,25 @@
+function increment(a@0:array<int>) -> int:
+increment_entry:
+  %t3 = array_get a@0[0]
+  %t5 = %t3 + 1
+  array_set a@0[0], %t5
+  %t7 = array_get a@0[0]
+  r@1 = move %t7
+  return r@1
+
+function use() -> int:
+use_entry:
+  %t4 = array_new [1, 2, 3] : array<int>
+  a@1 = move %t4
+  b@2 = move a@1
+  %t5 = call increment(a@1) [func(array<int>) -> int]
+  x@3 = move %t5
+  %t7 = array_get b@2[0]
+  %t8 = x@3 + %t7
+  %t9 = call builtin:length(a@1) [func(array<int>) -> int]
+  %t10 = %t8 + %t9
+  %t11 = call builtin:str(x@3) [func(int) -> string]
+  %t12 = call builtin:length(%t11) [func(string) -> int]
+  %t13 = %t10 + %t12
+  r@0 = move %t13
+  return r@0

@@ -1,0 +1,17 @@
+// string: литералы, конкатенация, сравнение, length(string), явное приведение str(int), str(bool)
+function greet(name: string, times: int) returns msg: string
+  requires times >= 0
+{
+  msg = "";
+  var i: int = 0;
+  while (i < times) invariant i >= 0 and i <= times {
+    msg = msg + "Hello, " + name + "! ";
+    i = i + 1;
+  }
+}
+
+function describe(n: int, ok: bool) returns s: string {
+  s = "n=" + str(n) + ", ok=" + str(ok);
+  assert length(s) > 0;
+  assert "abc" < "abd" and s != "";
+}

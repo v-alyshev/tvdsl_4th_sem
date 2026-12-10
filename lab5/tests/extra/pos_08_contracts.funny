@@ -1,0 +1,17 @@
+// контракты: requires / ensures / invariant / assert / assume — все типа bool
+// (в Funny у while один invariant, несколько условий соединяются через and)
+function div(a: int, b: int) returns q: int
+  requires b != 0 and a >= 0
+  ensures q * b <= a
+{
+  assume b > 0;
+  q = 0;
+  var rest = a;
+  while (rest >= b)
+    invariant rest >= 0 and q * b + rest == a
+  {
+    rest = rest - b;
+    q = q + 1;
+  }
+  assert rest < b;
+}

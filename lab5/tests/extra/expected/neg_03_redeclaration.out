@@ -1,0 +1,11 @@
+error[E107]: redeclaration of parameter 'a' at 3:29 (previous declaration at 3:12: parameter of type int)
+error[E102]: redeclaration of return variable 'b' at 3:48 (previous declaration at 3:20: parameter of type bool)
+warning[W302]: local variable 'x' is never read at 4:7
+error[E102]: redeclaration of 'x' at 5:7 (previous declaration at 4:7: local variable of type int)
+error[E102]: redeclaration of 'a' at 6:7 (previous declaration at 3:12: parameter of type int)
+warning[W302]: local variable 'y' is never read at 7:3
+error[E102]: redeclaration of 'y' at 8:7 (previous declaration at 7:3: local variable of type int)
+error[E201]: cannot assign int to bool at 9:3
+error[E108]: redeclaration of function 'f' at 12:10 (first defined at 3:10)
+error[E108]: redeclaration of built-in function 'str' at 14:10 (str(int) -> string, str(bool) -> string)
+8 error(s), 2 warning(s)

@@ -1,0 +1,4 @@
+digraph "cfg_increment" {
+  node [shape=box, fontname="monospace"];
+  "increment_entry" [label="increment_entry:\l%t3 = array_get a@0[0]\l%t5 = %t3 + 1\larray_set a@0[0], %t5\l%t7 = array_get a@0[0]\lr@1 = move %t7\lreturn r@1\l"];
+}

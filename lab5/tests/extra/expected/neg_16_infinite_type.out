@@ -1,0 +1,4 @@
+error[E209]: infinite type: 'a' would contain itself at 4:3 (cannot assign array<?T1> to ?T1)
+warning[W304]: 'a' is read before any value is assigned to it at 4:8
+error[E209]: infinite type: array 'b' would contain itself at 6:3
+2 error(s), 1 warning(s)

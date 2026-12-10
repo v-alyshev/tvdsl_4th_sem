@@ -1,0 +1,209 @@
+-- Сгенерировано gen_models.py - не редактировать вручную.
+-- Вариант: chaos
+-- функция grid; биты: 0=i@3, 1=j@4, 2=m@1, 3=n@0, 4=s@2
+-- ПАРАМЕТРЫ (модель конечна, неограниченных счётчиков нет):
+--   участников (процессов-блоков): 7; переменных: 5 (множество IN/tmp: 0..31)
+--   буферов и каналов: нет; счётчиков: нет; dirty, busy, shrunk: 0/1
+--  B0 grid_entry: succ=[1] USE={n@0} DEF={i@3,s@2} LFP_IN={m@1,n@0}
+--  B1 grid_while_cond_1: succ=[2, 6] USE={i@3,n@0} DEF={} LFP_IN={i@3,m@1,n@0,s@2}
+--  B2 grid_while_body_2: succ=[3] USE={} DEF={j@4} LFP_IN={i@3,m@1,n@0,s@2}
+--  B3 grid_while_cond_4: succ=[4, 5] USE={j@4,m@1} DEF={} LFP_IN={i@3,j@4,m@1,n@0,s@2}
+--  B4 grid_while_body_5: succ=[3] USE={i@3,j@4,s@2} DEF={j@4,s@2} LFP_IN={i@3,j@4,m@1,n@0,s@2}
+--  B5 grid_while_end_6: succ=[1] USE={i@3} DEF={i@3} LFP_IN={i@3,m@1,n@0,s@2}
+--  B6 grid_while_end_3: succ=[] USE={s@2} DEF={} LFP_IN={s@2}
+-- ЭТАП 6. Та же модель на SMV: переменные, переходы, планировщик
+-- VAR - состояние, ASSIGN - переходы, INVAR - планировщик.
+MODULE main
+VAR
+  sel : 0..6;   -- какой блок делает шаг
+  shrunk : boolean;
+  in0_0 : boolean;
+  in0_1 : boolean;
+  in0_2 : boolean;
+  in0_3 : boolean;
+  in0_4 : boolean;
+  in1_0 : boolean;
+  in1_1 : boolean;
+  in1_2 : boolean;
+  in1_3 : boolean;
+  in1_4 : boolean;
+  in2_0 : boolean;
+  in2_1 : boolean;
+  in2_2 : boolean;
+  in2_3 : boolean;
+  in2_4 : boolean;
+  in3_0 : boolean;
+  in3_1 : boolean;
+  in3_2 : boolean;
+  in3_3 : boolean;
+  in3_4 : boolean;
+  in4_0 : boolean;
+  in4_1 : boolean;
+  in4_2 : boolean;
+  in4_3 : boolean;
+  in4_4 : boolean;
+  in5_0 : boolean;
+  in5_1 : boolean;
+  in5_2 : boolean;
+  in5_3 : boolean;
+  in5_4 : boolean;
+  in6_0 : boolean;
+  in6_1 : boolean;
+  in6_2 : boolean;
+  in6_3 : boolean;
+  in6_4 : boolean;
+DEFINE
+  f0_0 := FALSE;
+  f0_1 := (in1_1);
+  f0_2 := (in1_2);
+  f0_3 := TRUE;
+  f0_4 := FALSE;
+  eq0 := ((in0_0 <-> f0_0) & (in0_1 <-> f0_1) & (in0_2 <-> f0_2) & (in0_3 <-> f0_3) & (in0_4 <-> f0_4));
+  f1_0 := TRUE;
+  f1_1 := (in2_1 | in6_1);
+  f1_2 := (in2_2 | in6_2);
+  f1_3 := TRUE;
+  f1_4 := (in2_4 | in6_4);
+  eq1 := ((in1_0 <-> f1_0) & (in1_1 <-> f1_1) & (in1_2 <-> f1_2) & (in1_3 <-> f1_3) & (in1_4 <-> f1_4));
+  f2_0 := (in3_0);
+  f2_1 := FALSE;
+  f2_2 := (in3_2);
+  f2_3 := (in3_3);
+  f2_4 := (in3_4);
+  eq2 := ((in2_0 <-> f2_0) & (in2_1 <-> f2_1) & (in2_2 <-> f2_2) & (in2_3 <-> f2_3) & (in2_4 <-> f2_4));
+  f3_0 := (in4_0 | in5_0);
+  f3_1 := TRUE;
+  f3_2 := TRUE;
+  f3_3 := (in4_3 | in5_3);
+  f3_4 := (in4_4 | in5_4);
+  eq3 := ((in3_0 <-> f3_0) & (in3_1 <-> f3_1) & (in3_2 <-> f3_2) & (in3_3 <-> f3_3) & (in3_4 <-> f3_4));
+  f4_0 := TRUE;
+  f4_1 := TRUE;
+  f4_2 := (in3_2);
+  f4_3 := (in3_3);
+  f4_4 := TRUE;
+  eq4 := ((in4_0 <-> f4_0) & (in4_1 <-> f4_1) & (in4_2 <-> f4_2) & (in4_3 <-> f4_3) & (in4_4 <-> f4_4));
+  f5_0 := TRUE;
+  f5_1 := (in1_1);
+  f5_2 := (in1_2);
+  f5_3 := (in1_3);
+  f5_4 := (in1_4);
+  eq5 := ((in5_0 <-> f5_0) & (in5_1 <-> f5_1) & (in5_2 <-> f5_2) & (in5_3 <-> f5_3) & (in5_4 <-> f5_4));
+  f6_0 := FALSE;
+  f6_1 := FALSE;
+  f6_2 := FALSE;
+  f6_3 := FALSE;
+  f6_4 := TRUE;
+  eq6 := ((in6_0 <-> f6_0) & (in6_1 <-> f6_1) & (in6_2 <-> f6_2) & (in6_3 <-> f6_3) & (in6_4 <-> f6_4));
+  over := (in0_0 | in0_1 | in0_4 | in1_1 | in2_1 | in5_1 | in6_0 | in6_1 | in6_2 | in6_3);
+  exact := (!in0_0 & !in0_1 & in0_2 & in0_3 & !in0_4 & in1_0 & !in1_1 & in1_2 & in1_3 & in1_4 & in2_0 & !in2_1 & in2_2 & in2_3 & in2_4 & in3_0 & in3_1 & in3_2 & in3_3 & in3_4 & in4_0 & in4_1 & in4_2 & in4_3 & in4_4 & in5_0 & !in5_1 & in5_2 & in5_3 & in5_4 & !in6_0 & !in6_1 & !in6_2 & !in6_3 & in6_4);
+  done := (eq0 & eq1 & eq2 & eq3 & eq4 & eq5 & eq6);
+  consistent := (eq0 & eq1 & eq2 & eq3 & eq4 & eq5 & eq6);
+ASSIGN
+  init(shrunk) := FALSE;
+  next(shrunk) := shrunk | ((sel = 0 & in0_0 & !f0_0) | (sel = 0 & in0_1 & !f0_1) | (sel = 0 & in0_2 & !f0_2) | (sel = 0 & in0_3 & !f0_3) | (sel = 0 & in0_4 & !f0_4) | (sel = 1 & in1_0 & !f1_0) | (sel = 1 & in1_1 & !f1_1) | (sel = 1 & in1_2 & !f1_2) | (sel = 1 & in1_3 & !f1_3) | (sel = 1 & in1_4 & !f1_4) | (sel = 2 & in2_0 & !f2_0) | (sel = 2 & in2_1 & !f2_1) | (sel = 2 & in2_2 & !f2_2) | (sel = 2 & in2_3 & !f2_3) | (sel = 2 & in2_4 & !f2_4) | (sel = 3 & in3_0 & !f3_0) | (sel = 3 & in3_1 & !f3_1) | (sel = 3 & in3_2 & !f3_2) | (sel = 3 & in3_3 & !f3_3) | (sel = 3 & in3_4 & !f3_4) | (sel = 4 & in4_0 & !f4_0) | (sel = 4 & in4_1 & !f4_1) | (sel = 4 & in4_2 & !f4_2) | (sel = 4 & in4_3 & !f4_3) | (sel = 4 & in4_4 & !f4_4) | (sel = 5 & in5_0 & !f5_0) | (sel = 5 & in5_1 & !f5_1) | (sel = 5 & in5_2 & !f5_2) | (sel = 5 & in5_3 & !f5_3) | (sel = 5 & in5_4 & !f5_4) | (sel = 6 & in6_0 & !f6_0) | (sel = 6 & in6_1 & !f6_1) | (sel = 6 & in6_2 & !f6_2) | (sel = 6 & in6_3 & !f6_3) | (sel = 6 & in6_4 & !f6_4));
+  init(in0_0) := FALSE;
+  next(in0_0) := sel = 0 ? f0_0 : in0_0;
+  init(in0_1) := FALSE;
+  next(in0_1) := sel = 0 ? f0_1 : in0_1;
+  init(in0_2) := FALSE;
+  next(in0_2) := sel = 0 ? f0_2 : in0_2;
+  init(in0_3) := FALSE;
+  next(in0_3) := sel = 0 ? f0_3 : in0_3;
+  init(in0_4) := FALSE;
+  next(in0_4) := sel = 0 ? f0_4 : in0_4;
+  init(in1_0) := FALSE;
+  next(in1_0) := sel = 1 ? f1_0 : in1_0;
+  init(in1_1) := FALSE;
+  next(in1_1) := sel = 1 ? f1_1 : in1_1;
+  init(in1_2) := FALSE;
+  next(in1_2) := sel = 1 ? f1_2 : in1_2;
+  init(in1_3) := FALSE;
+  next(in1_3) := sel = 1 ? f1_3 : in1_3;
+  init(in1_4) := FALSE;
+  next(in1_4) := sel = 1 ? f1_4 : in1_4;
+  init(in2_0) := FALSE;
+  next(in2_0) := sel = 2 ? f2_0 : in2_0;
+  init(in2_1) := FALSE;
+  next(in2_1) := sel = 2 ? f2_1 : in2_1;
+  init(in2_2) := FALSE;
+  next(in2_2) := sel = 2 ? f2_2 : in2_2;
+  init(in2_3) := FALSE;
+  next(in2_3) := sel = 2 ? f2_3 : in2_3;
+  init(in2_4) := FALSE;
+  next(in2_4) := sel = 2 ? f2_4 : in2_4;
+  init(in3_0) := FALSE;
+  next(in3_0) := sel = 3 ? f3_0 : in3_0;
+  init(in3_1) := FALSE;
+  next(in3_1) := sel = 3 ? f3_1 : in3_1;
+  init(in3_2) := FALSE;
+  next(in3_2) := sel = 3 ? f3_2 : in3_2;
+  init(in3_3) := FALSE;
+  next(in3_3) := sel = 3 ? f3_3 : in3_3;
+  init(in3_4) := FALSE;
+  next(in3_4) := sel = 3 ? f3_4 : in3_4;
+  init(in4_0) := FALSE;
+  next(in4_0) := sel = 4 ? f4_0 : in4_0;
+  init(in4_1) := FALSE;
+  next(in4_1) := sel = 4 ? f4_1 : in4_1;
+  init(in4_2) := FALSE;
+  next(in4_2) := sel = 4 ? f4_2 : in4_2;
+  init(in4_3) := FALSE;
+  next(in4_3) := sel = 4 ? f4_3 : in4_3;
+  init(in4_4) := FALSE;
+  next(in4_4) := sel = 4 ? f4_4 : in4_4;
+  init(in5_0) := FALSE;
+  next(in5_0) := sel = 5 ? f5_0 : in5_0;
+  init(in5_1) := FALSE;
+  next(in5_1) := sel = 5 ? f5_1 : in5_1;
+  init(in5_2) := FALSE;
+  next(in5_2) := sel = 5 ? f5_2 : in5_2;
+  init(in5_3) := FALSE;
+  next(in5_3) := sel = 5 ? f5_3 : in5_3;
+  init(in5_4) := FALSE;
+  next(in5_4) := sel = 5 ? f5_4 : in5_4;
+  init(in6_0) := FALSE;
+  next(in6_0) := sel = 6 ? f6_0 : in6_0;
+  init(in6_1) := FALSE;
+  next(in6_1) := sel = 6 ? f6_1 : in6_1;
+  init(in6_2) := FALSE;
+  next(in6_2) := sel = 6 ? f6_2 : in6_2;
+  init(in6_3) := FALSE;
+  next(in6_3) := sel = 6 ? f6_3 : in6_3;
+  init(in6_4) := FALSE;
+  next(in6_4) := sel = 6 ? f6_4 : in6_4;
+
+-- ЭТАП 7. Спецификации LTL, CTL и FAIRNESS (SMV)
+-- LTL совпадают с Promela, CTL есть только здесь.
+-- те же LTL-свойства, что в Promela
+-- G1 «Лишних живых переменных не появляется» - G !over - SAFETY
+LTLSPEC NAME sound := G !over;
+-- G2 «Множества только растут» - G !shrunk - SAFETY
+LTLSPEC NAME monotone := G !shrunk;
+-- G3 «Если остановились, ответ точный» - G (done -> exact) - SAFETY
+LTLSPEC NAME correct := G (done -> exact);
+-- G4 «Остановка окончательна» - G (done -> G done) - SAFETY
+LTLSPEC NAME stable := G (done -> G done);
+-- F1 «Алгоритм когда-нибудь завершается» - F done - LIVENESS
+LTLSPEC NAME term := F done;
+-- F2 «Несогласованность когда-нибудь исправят» - G (!consistent -> F consistent) - LIVENESS (response)
+LTLSPEC NAME response := G (!consistent -> F consistent);
+
+-- CTL (только NuSMV)
+-- C1 «Из любого состояния можно завершиться» - AG EF done - LIVENESS (возможность)
+CTLSPEC NAME can_finish := AG EF done;
+-- C2 «Из остановки не выйти» - AG (done -> AG done) - SAFETY
+CTLSPEC NAME done_closed := AG (done -> AG done);
+-- C3 «Существует неверная остановка» - EF (done & !exact) - достижимость (отрицание SAFETY G3)
+CTLSPEC NAME wrong_stop := EF (done & !exact);
+-- C4 «Существует вечная работа без остановки» - EG !done - отрицание LIVENESS C5
+CTLSPEC NAME may_run_forever := EG !done;
+-- C5 «На всех путях есть остановка» - AF done - LIVENESS
+CTLSPEC NAME must_finish := AF done;
+FAIRNESS sel = 0;
+FAIRNESS sel = 1;
+FAIRNESS sel = 2;
+FAIRNESS sel = 3;
+FAIRNESS sel = 4;
+FAIRNESS sel = 5;
+FAIRNESS sel = 6;

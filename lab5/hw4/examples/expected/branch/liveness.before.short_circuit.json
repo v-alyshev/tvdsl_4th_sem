@@ -1,0 +1,32 @@
+{
+  "blocks": {
+    "short_circuit_entry": {
+      "in": [
+        "x@0"
+      ],
+      "out": [
+        "x@0"
+      ]
+    },
+    "short_circuit_logic_rhs_1": {
+      "in": [
+        "x@0"
+      ],
+      "out": [
+        "%t3"
+      ]
+    },
+    "short_circuit_logic_short_2": {
+      "in": [],
+      "out": [
+        "%t3"
+      ]
+    },
+    "short_circuit_logic_end_3": {
+      "in": [
+        "%t3"
+      ],
+      "out": []
+    }
+  }
+}

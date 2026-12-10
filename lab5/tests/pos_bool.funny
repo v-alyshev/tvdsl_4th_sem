@@ -1,0 +1,6 @@
+// 2. логика and, or, not и сравнения
+function check(x: int, y: int, flag: bool) returns ok: bool {
+  var inside: bool = x >= 0 and x < 10;
+  var same: bool = x == y or x != y;
+  ok = not flag and inside or same == flag;
+}

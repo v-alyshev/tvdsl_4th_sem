@@ -1,0 +1,3 @@
+error: use of undeclared 'y' at 2:7
+error: cannot assign int to bool at 3:17
+error: cannot assign bool to int at 4:12

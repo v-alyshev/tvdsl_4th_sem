@@ -1,0 +1,12 @@
+// 4. массивы: индексация a[i], присваивание a[i] = v, length, array<array<int>>
+function first(a: array<int>) returns r: int
+  requires length(a) > 0
+{
+  r = a[0];
+  a[0] = r + 1;
+}
+
+function cell(m: array<array<int>>, i: int, j: int) returns v: int {
+  v = m[i][j];
+  m[i][j] = v * 2;
+}

@@ -1,0 +1,6 @@
+graph interference {
+  node [shape=circle, fontname="monospace"];
+  "%t3" [label="%t3\nbool\nc0"];
+  "%t5" [label="%t5\nint\nc0"];
+  "%t9" [label="%t9\nint\nc0"];
+}

@@ -1,0 +1,54 @@
+pan: ltl formula sound
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (sound)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 100 byte, depth reached 142, errors: 0
+   617561 states, stored
+  1814154 states, matched
+  2431715 transitions (= stored+matched)
+  4014409 atomic steps
+hash conflicts:     42572 (resolved)
+
+Stats on memory usage (in Megabytes):
+   75.386	equivalent memory usage for states (stored*(State-vector + overhead))
+   52.146	actual memory usage for states (compression: 69.17%)
+         	state-vector as stored = 61 byte + 28 byte overhead
+  128.000	memory used for hash table (-w24)
+   53.406	memory used for DFS stack (-m1000000)
+  233.457	total actual memory usage
+
+
+unreached in proctype B0
+	model.pml:55, state 25, "-end-"
+	(1 of 25 states)
+unreached in proctype B1
+	model.pml:76, state 26, "-end-"
+	(1 of 26 states)
+unreached in proctype B2
+	model.pml:97, state 25, "-end-"
+	(1 of 25 states)
+unreached in proctype B3
+	model.pml:118, state 26, "-end-"
+	(1 of 26 states)
+unreached in proctype B4
+	model.pml:139, state 25, "-end-"
+	(1 of 25 states)
+unreached in proctype B5
+	model.pml:160, state 25, "-end-"
+	(1 of 25 states)
+unreached in proctype B6
+	model.pml:181, state 25, "-end-"
+	(1 of 25 states)
+unreached in claim sound
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0.8 seconds
+pan: rate 771951.25 states/second

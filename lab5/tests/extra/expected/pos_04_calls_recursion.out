@@ -1,0 +1,44 @@
+(no diagnostics)
+0 error(s), 0 warning(s)
+
+=== annotated AST ===
+(program
+  (function fact (params n:int) (returns r:int)  ; func(int) -> int
+    (requires (>= n:int 0:int):bool)
+    (block
+      (if (== n:int 0:int):bool
+        (block
+          (= r:int 1:int))
+        (block
+          (= r:int (* n:int (call fact (- n:int 1:int):int):int):int)))))
+  (function is_even (params n:int) (returns b:bool)  ; func(int) -> bool
+    (requires (>= n:int 0:int):bool)
+    (block
+      (if (== n:int 0:int):bool
+        (block
+          (= b:bool true:bool))
+        (block
+          (= b:bool (call is_odd (- n:int 1:int):int):bool)))))
+  (function is_odd (params n:int) (returns b:bool)  ; func(int) -> bool
+    (requires (>= n:int 0:int):bool)
+    (block
+      (if (== n:int 0:int):bool
+        (block
+          (= b:bool false:bool))
+        (block
+          (= b:bool (call is_even (- n:int 1:int):int):bool)))))
+  (function gcd (params a:int b:int) (returns g:int)  ; func(int, int) -> int
+    (requires (and (> a:int 0:int):bool (> b:int 0:int):bool):bool)
+    (block
+      (if (== a:int b:int):bool
+        (block
+          (= g:int a:int))
+        (block
+          (if (> a:int b:int):bool
+            (block
+              (= g:int (call gcd (- a:int b:int):int b:int):int))
+            (block
+              (= g:int (call gcd a:int (- b:int a:int):int):int)))))))
+  (function main (params) (returns out:string)  ; func() -> string
+    (block
+      (= out:string (+ (+ (+ (+ (call str (call fact 5:int):int):string " ":string):string (call str (call is_even 10:int):bool):string):string " ":string):string (call str (call gcd 12:int 18:int):int):string):string))))

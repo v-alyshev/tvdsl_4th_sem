@@ -1,0 +1,534 @@
+{
+  "ir_version": 1,
+  "functions": [
+    {
+      "name": "f",
+      "params": [
+        {
+          "kind": "var",
+          "value": "x@0",
+          "type": "int"
+        }
+      ],
+      "result": {
+        "kind": "var",
+        "value": "r@1",
+        "type": "int"
+      },
+      "return_type": "int",
+      "locals": [
+        {
+          "kind": "var",
+          "value": "x@0",
+          "type": "int"
+        },
+        {
+          "kind": "var",
+          "value": "r@1",
+          "type": "int"
+        },
+        {
+          "kind": "var",
+          "value": "a@2",
+          "type": "int"
+        },
+        {
+          "kind": "var",
+          "value": "b@3",
+          "type": "int"
+        }
+      ],
+      "instructions": [
+        {
+          "op": "label",
+          "dst": null,
+          "args": [],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": "f_entry",
+          "pos": null
+        },
+        {
+          "op": "const",
+          "dst": {
+            "kind": "temp",
+            "value": "%t1",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "value": 2,
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            4,
+            18
+          ]
+        },
+        {
+          "op": "const",
+          "dst": {
+            "kind": "temp",
+            "value": "%t2",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "value": 3,
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            4,
+            22
+          ]
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "value": "%t3",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": "%t1",
+              "type": "int"
+            },
+            {
+              "kind": "temp",
+              "value": "%t2",
+              "type": "int"
+            }
+          ],
+          "operator": "*",
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            4,
+            18
+          ]
+        },
+        {
+          "op": "move",
+          "dst": {
+            "kind": "var",
+            "value": "a@2",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": "%t3",
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            4,
+            9
+          ]
+        },
+        {
+          "op": "const",
+          "dst": {
+            "kind": "temp",
+            "value": "%t4",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "value": 1,
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            5,
+            22
+          ]
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "value": "%t5",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "value": "a@2",
+              "type": "int"
+            },
+            {
+              "kind": "temp",
+              "value": "%t4",
+              "type": "int"
+            }
+          ],
+          "operator": "*",
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            5,
+            18
+          ]
+        },
+        {
+          "op": "move",
+          "dst": {
+            "kind": "var",
+            "value": "b@3",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": "%t5",
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            5,
+            9
+          ]
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "value": "%t6",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "value": "x@0",
+              "type": "int"
+            },
+            {
+              "kind": "var",
+              "value": "a@2",
+              "type": "int"
+            }
+          ],
+          "operator": "+",
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            6,
+            9
+          ]
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "value": "%t7",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": "%t6",
+              "type": "int"
+            },
+            {
+              "kind": "var",
+              "value": "b@3",
+              "type": "int"
+            }
+          ],
+          "operator": "+",
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            6,
+            9
+          ]
+        },
+        {
+          "op": "move",
+          "dst": {
+            "kind": "var",
+            "value": "r@1",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": "%t7",
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            6,
+            5
+          ]
+        },
+        {
+          "op": "const",
+          "dst": {
+            "kind": "temp",
+            "value": "%t8",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "value": 0,
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            7,
+            13
+          ]
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "value": "%t9",
+            "type": "bool"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "value": "x@0",
+              "type": "int"
+            },
+            {
+              "kind": "temp",
+              "value": "%t8",
+              "type": "int"
+            }
+          ],
+          "operator": ">",
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            7,
+            9
+          ]
+        },
+        {
+          "op": "branch",
+          "dst": null,
+          "args": [
+            {
+              "kind": "temp",
+              "value": "%t9",
+              "type": "bool"
+            }
+          ],
+          "operator": null,
+          "target": "f_if_true_1",
+          "false_target": "f_if_false_2",
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            7,
+            5
+          ]
+        },
+        {
+          "op": "label",
+          "dst": null,
+          "args": [],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": "f_if_true_1",
+          "pos": null
+        },
+        {
+          "op": "jump",
+          "dst": null,
+          "args": [],
+          "operator": null,
+          "target": "f_if_end_3",
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": null
+        },
+        {
+          "op": "label",
+          "dst": null,
+          "args": [],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": "f_if_false_2",
+          "pos": null
+        },
+        {
+          "op": "const",
+          "dst": {
+            "kind": "temp",
+            "value": "%t10",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "value": 0,
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            9,
+            13
+          ]
+        },
+        {
+          "op": "move",
+          "dst": {
+            "kind": "var",
+            "value": "r@1",
+            "type": "int"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "value": "%t10",
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            9,
+            9
+          ]
+        },
+        {
+          "op": "jump",
+          "dst": null,
+          "args": [],
+          "operator": null,
+          "target": "f_if_end_3",
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": null
+        },
+        {
+          "op": "label",
+          "dst": null,
+          "args": [],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": "f_if_end_3",
+          "pos": null
+        },
+        {
+          "op": "return",
+          "dst": null,
+          "args": [
+            {
+              "kind": "var",
+              "value": "r@1",
+              "type": "int"
+            }
+          ],
+          "operator": null,
+          "target": null,
+          "false_target": null,
+          "callee": null,
+          "signature": null,
+          "label": null,
+          "pos": [
+            3,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

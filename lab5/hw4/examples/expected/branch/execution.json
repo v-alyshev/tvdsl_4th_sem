@@ -1,0 +1,15 @@
+{
+  "function": "short_circuit",
+  "input": [
+    0
+  ],
+  "before": true,
+  "args_after_before": [
+    0
+  ],
+  "after": true,
+  "args_after_after": [
+    0
+  ],
+  "equivalent": true
+}

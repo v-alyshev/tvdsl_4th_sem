@@ -1,0 +1,4 @@
+digraph "cfg_arithmetic" {
+  node [shape=box, fontname="monospace"];
+  "arithmetic_entry" [label="arithmetic_entry:\l%t7 = move x@0\ly@3 = move %t7\l%t16 = move y@3\l%t17 = %t16 + 15\l%t19 = move %t17\lr@1 = move %t19\lreturn r@1\l"];
+}
