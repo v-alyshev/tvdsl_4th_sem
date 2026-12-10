@@ -1,0 +1,2 @@
+error[E101]: use of undeclared 'x' at 4:3
+1 error(s), 0 warning(s)

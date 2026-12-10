@@ -1,0 +1,9 @@
+// 8. предусловие и постусловие типа bool, assert / assume
+function div(a: int, b: int) returns q: int
+  requires b > 0 and a >= 0
+  ensures q * b <= a
+{
+  assume b != 0;
+  q = a / b;
+  assert q >= 0;
+}

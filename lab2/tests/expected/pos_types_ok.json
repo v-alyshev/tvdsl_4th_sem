@@ -1,0 +1,177 @@
+{
+  "node": "Program",
+  "functions": [
+    {
+      "node": "Function",
+      "name": "calc",
+      "params": [
+        "a",
+        "b"
+      ],
+      "returns": "r",
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "stmts": [
+          {
+            "node": "VarDecl",
+            "name": "c",
+            "type_": {
+              "node": "TypeName",
+              "base": "int",
+              "dims": 0,
+              "pos": "3:10"
+            },
+            "init": {
+              "node": "BinaryOp",
+              "op": "-",
+              "left": {
+                "node": "BinaryOp",
+                "op": "+",
+                "left": {
+                  "node": "BinaryOp",
+                  "op": "*",
+                  "left": {
+                    "node": "Ident",
+                    "name": "a",
+                    "type": "int",
+                    "ref": "param",
+                    "decl": "2:15",
+                    "pos": "3:16"
+                  },
+                  "right": {
+                    "node": "Int",
+                    "value": 2,
+                    "type": "int",
+                    "pos": "3:20"
+                  },
+                  "type": "int",
+                  "signature": "func(int, int) -> int",
+                  "pos": "3:16"
+                },
+                "right": {
+                  "node": "BinaryOp",
+                  "op": "/",
+                  "left": {
+                    "node": "Ident",
+                    "name": "b",
+                    "type": "int",
+                    "ref": "param",
+                    "decl": "2:23",
+                    "pos": "3:24"
+                  },
+                  "right": {
+                    "node": "Int",
+                    "value": 3,
+                    "type": "int",
+                    "pos": "3:28"
+                  },
+                  "type": "int",
+                  "signature": "func(int, int) -> int",
+                  "pos": "3:24"
+                },
+                "type": "int",
+                "signature": "func(int, int) -> int",
+                "pos": "3:16"
+              },
+              "right": {
+                "node": "Int",
+                "value": 1,
+                "type": "int",
+                "pos": "3:32"
+              },
+              "type": "int",
+              "signature": "func(int, int) -> int",
+              "pos": "3:16"
+            },
+            "type": "int",
+            "inferred": false,
+            "pos": "3:7"
+          },
+          {
+            "node": "Assign",
+            "target": {
+              "node": "Ident",
+              "name": "r",
+              "type": "int",
+              "ref": "return",
+              "decl": "2:39",
+              "pos": "4:3"
+            },
+            "value": {
+              "node": "BinaryOp",
+              "op": "*",
+              "left": {
+                "node": "BinaryOp",
+                "op": "+",
+                "left": {
+                  "node": "Ident",
+                  "name": "c",
+                  "type": "int",
+                  "ref": "local",
+                  "decl": "3:7",
+                  "pos": "4:8"
+                },
+                "right": {
+                  "node": "Ident",
+                  "name": "a",
+                  "type": "int",
+                  "ref": "param",
+                  "decl": "2:15",
+                  "pos": "4:12"
+                },
+                "type": "int",
+                "signature": "func(int, int) -> int",
+                "pos": "4:8"
+              },
+              "right": {
+                "node": "UnaryOp",
+                "op": "-",
+                "operand": {
+                  "node": "Ident",
+                  "name": "b",
+                  "type": "int",
+                  "ref": "param",
+                  "decl": "2:23",
+                  "pos": "4:18"
+                },
+                "type": "int",
+                "signature": "func(int) -> int",
+                "pos": "4:17"
+              },
+              "type": "int",
+              "signature": "func(int, int) -> int",
+              "pos": "4:8"
+            },
+            "pos": "4:3"
+          }
+        ],
+        "pos": "2:46"
+      },
+      "param_types": [
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 0,
+          "pos": "2:18"
+        },
+        {
+          "node": "TypeName",
+          "base": "int",
+          "dims": 0,
+          "pos": "2:26"
+        }
+      ],
+      "returns_type": {
+        "node": "TypeName",
+        "base": "int",
+        "dims": 0,
+        "pos": "2:42"
+      },
+      "type": "func(int, int) -> int",
+      "pos": "2:1"
+    }
+  ],
+  "pos": "1:1"
+}

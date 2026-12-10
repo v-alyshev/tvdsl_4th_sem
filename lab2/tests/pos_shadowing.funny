@@ -1,0 +1,9 @@
+// 6. перекрытие имени во вложенной области: внутри — новая x (bool), снаружи — прежняя (int)
+function shadow(x: int) returns r: int {
+  r = x;
+  if (x > 0) {
+    var x: bool = true;
+    if (x) { r = r + 1; }
+  }
+  r = r + x;
+}

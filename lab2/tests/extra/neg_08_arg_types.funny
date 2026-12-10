@@ -1,0 +1,10 @@
+// неверные типы аргументов; встроенные функции без подходящей перегрузки
+function g(a: int, s: string, xs: bool[]) returns r: int { r = a; }
+
+function f() returns r: int {
+  r = g("1", 2, [true]);
+  r = g(1, "2", [1]);
+  r = length(5);
+  var t: string = str("already a string");
+  r = g(1, "x", [true]) + g(true, "y", [false]);
+}

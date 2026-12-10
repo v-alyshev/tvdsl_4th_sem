@@ -1,0 +1,8 @@
+error[E204]: function 'add' expects 2 args, got 1 at 5:7 (declared at 2:10: func(int, int) -> int)
+error[E204]: function 'add' expects 2 args, got 3 at 6:7 (declared at 2:10: func(int, int) -> int)
+error[E204]: function 'add' expects 2 args, got 0 at 7:7 (declared at 2:10: func(int, int) -> int)
+warning[W302]: local variable 't' is never read at 8:7
+error[E204]: function 'str' expects 1 args, got 2 at 8:19 (str(int) -> string, str(bool) -> string)
+warning[W302]: local variable 's' is never read at 9:7
+error[E204]: function 'str' expects 1 args, got 0 at 9:19 (str(int) -> string, str(bool) -> string)
+5 error(s), 2 warning(s)

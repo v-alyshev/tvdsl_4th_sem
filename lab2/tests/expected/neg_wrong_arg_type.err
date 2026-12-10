@@ -1,0 +1,1 @@
+error: argument 1 of 'add': expected int, got bool at 2:39 (parameter 'a' declared at 1:14)

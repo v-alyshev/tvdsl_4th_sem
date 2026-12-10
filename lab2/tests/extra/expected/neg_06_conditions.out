@@ -1,0 +1,8 @@
+error[E202]: requires condition must be bool, got int at 3:12
+error[E202]: ensures condition must be bool, got string at 4:11
+error[E202]: if condition must be bool, got int at 7:7
+error[E202]: while condition must be bool, got int at 8:10
+error[E202]: loop invariant must be bool, got string at 8:27
+error[E202]: assert condition must be bool, got int at 11:10
+error[E202]: assume condition must be bool, got string at 12:10
+7 error(s), 0 warning(s)

@@ -1,0 +1,13 @@
+error[E107]: redeclaration of parameter 'a' at 2:20 (previous declaration at 2:12: parameter of type int)
+error[E202]: requires condition must be bool, got int at 3:12
+error[E201]: cannot assign string to int at 5:16
+error[E101]: use of undeclared 'undefined_var' at 6:11
+error[E201]: cannot assign int to string at 7:3
+error[E202]: if condition must be bool, got int at 8:7
+error[E104]: unknown function 'g' at 9:7
+error[E204]: function 'h' expects 1 args, got 2 at 10:7 (declared at 16:10: func(int) -> int)
+error[E205]: argument 1 of 'h': expected int, got bool at 10:9 (parameter 'p' declared at 16:12)
+error[E206]: array index must be int, got bool at 12:11
+error[E203]: operator '+' requires int or string operands of the same type, got int and string at 13:10 (there is no implicit conversion to string: use str(...))
+error[E108]: redeclaration of function 'h' at 17:10 (first defined at 16:10)
+12 error(s), 0 warning(s)

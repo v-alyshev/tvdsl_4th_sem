@@ -1,0 +1,1 @@
+error: redeclaration of 'x' at 3:7 (previous declaration at 2:7: local variable of type int)

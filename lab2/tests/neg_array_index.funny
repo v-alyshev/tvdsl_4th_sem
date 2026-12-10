@@ -1,0 +1,3 @@
+function f(a: array<int>) returns r: int {
+  r = a[true];
+}

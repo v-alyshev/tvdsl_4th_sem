@@ -1,0 +1,8 @@
+// бонус: тип невозможно вывести — нужна аннотация
+function f(n: int) returns r: int {
+  var x;
+  var empty = [];
+  var y;
+  assert [] == [];
+  r = n;
+}

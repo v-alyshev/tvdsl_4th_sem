@@ -1,0 +1,13 @@
+// 3. вызов функции: сигнатура, число и типы аргументов, результат
+function add(a: int, b: int) returns r: int {
+  r = a + b;
+}
+
+function is_pos(x: int) returns b: bool {
+  b = x > 0;
+}
+
+function use() returns r: int {
+  r = add(1, add(2, 3));
+  if (is_pos(r)) { r = add(r, -1); }
+}

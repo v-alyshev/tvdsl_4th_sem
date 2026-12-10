@@ -1,0 +1,8 @@
+// использование до объявления: и для var, и для объявления первым присваиванием
+function f(x: int) returns r: int {
+  r = later + 1;
+  var later = 5;
+  r = r + y;
+  var y = 10;
+  var self_ref = self_ref + 1;
+}

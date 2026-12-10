@@ -1,0 +1,25 @@
+(no diagnostics)
+0 error(s), 0 warning(s)
+
+=== annotated AST ===
+(program
+  (function infer (params n:int) (returns r:string)  ; func(int) -> string
+    (block
+      (var a:int [inferred] (* n:int 2:int):int)
+      (= b:bool (> a:int 10:int):bool)  ; declares b
+      (var c:string [inferred])
+      (= c:string "text":string)
+      (var xs:array<int> [inferred] (array):array<int>)
+      (= xs:array<int> (array n:int a:int):array<int>)
+      (var e:array<string> [inferred] (array):array<string>)
+      (var f:array<string> [inferred] (array):array<string>)
+      (var s:string [inferred] (+ (index e:array<string> 0:int):string (index f:array<string> 0:int):string):string)
+      (= e:array<string> (array "x":string):array<string>)
+      (= f:array<string> (array "y":string):array<string>)
+      (var m:array<array<int>> [inferred] (array (array 1:int 2:int):array<int> (array 3:int):array<int>):array<array<int>>)
+      (= (index m:array<array<int>> 0:int):array<int> xs:array<int>)
+      (if b:bool
+        (block
+          (= r:string (+ (+ c:string s:string):string (call str (call length m:array<array<int>>):int):string):string))
+        (block
+          (= r:string c:string))))))
